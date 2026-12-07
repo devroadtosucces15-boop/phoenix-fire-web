@@ -1,0 +1,13 @@
+---
+// The rules as an animated clipboard. Server-rendered with the club's six rules; handbook.js swaps in the live rules from /api/docs
+// and runs the tick-off ritual (pen, check, next rule) plus the acknowledge.
+import { cfg } from '../../../lib/data';
+interface Props { rules: [string, string, string][] }
+const { rules } = Astro.props;
+---
+<section class="hb-sec" id="hb-rules"><div class="clip" id="hbclip" data-static="1" aria-label="The club rules">
+ <span class="clip-metal" aria-hidden="true"><i></i></span>
+ <div class="clip-sheet"><header class="clip-h"><b>{cfg.siteTitle}</b><span>Club rules</span><small class="clip-prog" id="clipprog" aria-live="polite"></small></header>
+  <ol class="clip-l" id="cliplist">{rules.map(([n, t, d]) => <li class="clip-r" data-rid={`s${n}`}><span class="clip-n" aria-hidden="true">{n}</span><div><b>{t}</b><p>{d}</p></div><button type="button" class="clip-ck" data-ck={`s${n}`} aria-label={`I have read rule ${n}: ${t}`}><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8 16-19" pathLength="1"/></svg></button></li>)}</ol>
+  <footer class="clip-f" id="clipfoot"><p class="muted small">Tick each rule as you read it. Managers can see who has acknowledged the current rules.</p></footer></div>
+</div></section>

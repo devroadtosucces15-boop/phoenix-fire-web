@@ -1,0 +1,5 @@
+---
+// The signed-out and wrong-role states are one gate (ccshell.js picks the words); it reads right without scripts (signed out).
+import { cfg } from '../../../lib/data';
+---
+<section class="cx-gate" id="cxGate" data-state="out" aria-live="polite"><img class="cx-gate-crest" src="crest-sm.png" alt="" width="56" height="56"><div class="cx-gate-t"><small>{cfg.siteTitle || 'Club'} staff</small><h2 id="cxGateT">Staff sign-in</h2><p id="cxGateP">The Control Center is for managers and the owner. Sign in with Discord to continue; you land back here, on the same tool.</p></div><div class="cx-gate-a"><a class="cx-gate-go" data-login href="#" id="cxGateGo">Sign in with Discord</a><a class="cx-gate-b" href="index.html">Back to the site</a></div></section>

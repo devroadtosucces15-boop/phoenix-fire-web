@@ -1,0 +1,39 @@
+---
+// STAFF: ONE PAGE, the Control Center. Every manager and owner control lives here and only here. The page is a top bar, a row of decks, the open
+// deck's tools and the tool itself, mounted in place by ccshell.js. Mounts: cc #ccLive (controlcenter.js, orgpanel.js), br #brLive (boardroom.js),
+// tl #tlLive (tools.js), pg #pgLive (Schedule, Dugout, Desk, Content, Insights, Card artwork), rq #rqLive (ccrequests.js), pp #ppLive (ccpeople.js).
+import HubLayout from '../layouts/HubLayout.astro';
+import HubHead from '../components/sections/hub/HubHead.astro';
+import CcSprite from '../components/sections/staff/CcSprite.astro';
+import CcIcon from '../components/sections/staff/CcIcon.astro';
+import CcViewAs from '../components/sections/staff/CcViewAs.astro';
+import CcGate from '../components/sections/staff/CcGate.astro';
+import CcDecks from '../components/sections/staff/CcDecks.astro';
+import CcToolRows from '../components/sections/staff/CcToolRows.astro';
+import CcPageMounts from '../components/sections/staff/CcPageMounts.astro';
+import { cfg } from '../lib/data';
+import { TOOLS } from '../lib/staff/staffmanifest';
+import { DL_TOKENS, ccData } from '../lib/staff/ccdata';
+import { hubBodyClass } from '../lib/hub/rooms';
+---
+<HubLayout title="Control Center" page="staff-controlcenter.html" bodyClass={hubBodyClass('staff-controlcenter.html', 'cx-page')} data={ccData()}>
+  <Fragment slot="head">
+    <HubHead />
+    <link rel="stylesheet" href="controlcenter.css"><link rel="stylesheet" href="rushboard.css"><link rel="stylesheet" href="ccshell.css"><link rel="stylesheet" href="ccui.css">
+    <script is:inline src="ccui.js" defer></script><script is:inline src="staffmanifest.js" defer></script><script is:inline src="orgpanel.js" defer></script><script is:inline src="trophy.js" defer></script><script is:inline src="ccsettings.js" defer></script><script is:inline src="controlcenter.js" defer></script><script is:inline src="boardroom.js" defer></script><script is:inline src="tools.js" defer></script><script is:inline src="ccrequests.js" defer></script><script is:inline src="ccpeople.js" defer></script><script is:inline src="ccshell.js" defer></script>
+  </Fragment>
+<CcSprite /><div class="wrap cx-wrap"><CcViewAs /><CcGate /><div data-for="owner" hidden><div class="cx" id="cx" data-cx>
+  <div class="cx-top"><div class="cx-brand"><img src="crest-sm.png" alt="" width="34" height="34"><div><b>Control Center</b><small>{cfg.siteTitle || 'Club'} staff · every manager control, one place</small></div></div><button type="button" class="cx-find" id="cxFind" aria-label="Search every tool (Ctrl+K)"><CcIcon id="i-search" /><span>Search</span><kbd>Ctrl K</kbd></button></div>
+  <CcDecks />
+  <CcToolRows />
+  <main class="cx-main" id="cxMain" data-dl={DL_TOKENS}><p class="cx-crumb" id="cxCrumb"></p><h2 class="cx-h" id="cxTitle">Dashboard</h2><p class="cx-sub muted small" id="cxSubtitle">{TOOLS[0].desc}. Changes made in a tool apply at once: no deploy, no code change.</p>
+  <section id="cxHome" data-module="home" aria-label="Dashboard"></section>
+  <section id="cxDeck" hidden aria-label="Tools in this deck"></section>
+  <section id="ccLive" hidden></section>
+  <section id="brLive" hidden aria-label="Owner tools"></section>
+  <section id="tlLive" hidden aria-label="Moderation tools"></section>
+  <section id="rqLive" hidden aria-label="Requests and uploads"></section>
+  <section id="ppLive" hidden aria-label="People and music"></section>
+  <section id="pgLive" hidden aria-label="Match nights, people, content and artwork"><CcPageMounts /></section>
+  </main></div></div></div>
+</HubLayout>

@@ -1,0 +1,5 @@
+---
+// The moved pages' mounts. The script of each fills its own mount (scripts unhide it when ready; cardstudio.js paints into its mount without unhiding).
+import { PG_MOUNTS } from '../../../lib/staff/ccdata';
+---
+{PG_MOUNTS.map(([tid, mount]) => <div class="cx-pg" data-pg={tid} hidden><div class="cx-pgload" data-pgload><div class="cx-skel" aria-label="Loading"></div></div><div id={mount} hidden={tid !== 'artwork'}></div></div>)}

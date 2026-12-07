@@ -1,0 +1,6 @@
+---
+// One Control Center icon: a <use> of a symbol of the page's sprite (CcSprite).
+interface Props { id: string; cls?: string }
+const { id, cls = '' } = Astro.props;
+---
+<svg class={`cx-i${cls ? ' ' + cls : ''}`} aria-hidden="true" focusable="false"><use href={`#${id}`}/></svg>

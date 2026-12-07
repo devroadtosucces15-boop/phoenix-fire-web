@@ -1,0 +1,6 @@
+---
+// The Control Center's one SVG icon sprite, written once at the top of the page (hidden, referenced with <use href="#i-...">).
+// The symbol internals are the icon line paths from lib/staff/ccsprite.ts.
+import { CC_ICON_PATHS } from '../../../lib/staff/ccsprite';
+---
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>{Object.entries(CC_ICON_PATHS).map(([id, d]) => <symbol id={id} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={d} />)}</defs></svg>

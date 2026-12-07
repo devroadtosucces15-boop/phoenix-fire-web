@@ -1,0 +1,18 @@
+---
+// Read from the live member API by squad.js (Team up, awards, predictions, Rush squads, scouting). Each panel loads on its own.
+import HubLayout from '../layouts/HubLayout.astro';
+import HubHead from '../components/sections/hub/HubHead.astro';
+import HubGate from '../components/sections/hub/HubGate.astro';
+import { hubBodyClass } from '../lib/hub/rooms';
+const SECS = [['sq-team', '🎯', 'Team up', 'Who to play with tonight, ranked from who is around, play times, positions and your results together.', 'sqteam'],
+  ['sq-awards', '👏', 'Squad kudos', 'Shout-outs from the squad, every week. Give your kudos, see who earned them last week. The ballot closes Sunday at midnight (UTC). Legends live in the Hall of Fame; this is the weekly thank-you.', 'sqawards'],
+  ['sq-predict', '🔮', 'Predictions', 'Call our score before kick-off. Exact score 3 points, right result and goal difference 2, right result 1.', 'sqpredict'],
+  ['sq-squads', '🤝', 'Rush squads', 'Four humans and an AI keeper. Managers publish the squads; your teammate picks help them choose.', 'sqsquads'],
+  ['sq-scout', '🔭', 'Scouting', 'Players you recommended to the managers and where each one is now.', 'sqscout']];
+---
+<HubLayout title="Squad Room" page="hub-squad.html" bodyClass={hubBodyClass('hub-squad.html')}>
+  <Fragment slot="head"><HubHead /><script is:inline src="recs.js" defer></script><script is:inline src="squad.js" defer></script></Fragment>
+<div class="wrap"><section class="sec" style="margin-top:30px"><header><div><div class="eyebrow">Members</div><h2>Squad room</h2></div><p>Who to play with, the weekly vote, score predictions, Rush squads and your scouting tips. All live from the club server.</p></header>
+  <div data-for="member owner" hidden><nav class="chips sq-jump" aria-label="Squad room sections">{SECS.map(([id, i, t]) => <a class="chip" href={`#${id}`}>{i} {t}</a>)}</nav>
+  {SECS.map(([id, i, t, d, mount]) => <section class={`sec sq-sec${id === 'sq-awards' ? ' kudos' : ''}`} id={id}><header><div><span class="ribbon">{i} {t}</span></div><p>{d}</p></header><div id={mount} class="sq-mount"></div>{id === 'sq-scout' && <p class="small sq-more"><a href="scouting.html">Recommend a player</a> <span class="muted">· Send a tip to the managers.</span></p>}</section>)}</div></section></div><HubGate here="hub-squad.html" />
+</HubLayout>
