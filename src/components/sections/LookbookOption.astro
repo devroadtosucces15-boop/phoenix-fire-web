@@ -1,0 +1,6 @@
+---
+// One numbered design proposal with a "like" button; the live demo goes in the default slot.
+interface Props { id: string; no: number; title: string; desc: string; wide?: boolean; top?: boolean }
+const { id, no, title, desc, wide = false, top = false } = Astro.props;
+---
+<article class={`opt${wide ? ' wide' : ''}`} id={id} data-id={id} data-name={title}><header><span class="no">{String(no).padStart(2, '0')}</span><div><h3>{title}</h3>{top ? <span class="rec">Recommended</span> : null}</div><button class="pick" type="button" aria-pressed="false">☆ I like this</button></header><p>{desc}</p><div class="demo"><slot /></div></article>

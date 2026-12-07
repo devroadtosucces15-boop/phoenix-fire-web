@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout group="stats" page="seasoncards.html" title="Season cards">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="rushboard.css"><script is:inline src="scanup.js" defer></script><script is:inline src="seasoncards.js" defer></script>
+  </Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">End of season · Rush</div><h2>Season <span class="gold-t">cards</span></h2></div><div id="sc-season" class="lb-clock"></div></header>
+   <div id="sc-msg" class="panel muted" data-sc-load>Loading the season cards…</div>
+   <div id="sc-kpi" class="lb-kpi"></div>
+   <p class="muted small" id="sc-mgr" hidden><a href="staff-controlcenter.html?tool=seasoncards">Manage this in the Control Center</a></p></section>
+  <section class="sec" id="sc-mine-sec" hidden><header><div><span class="ribbon" id="sc-mine-h">Your season card</span></div></header><div class="panel flat"><div id="sc-mine"></div><div id="sc-up"></div><div id="sc-review"></div></div></section>
+  <section class="sec" id="sc-rank-sec" hidden><header><div><span class="ribbon">Rankings</span></div></header>
+   <div class="chips" id="sc-by" role="tablist" aria-label="Rank by"><button type="button" class="chip on" data-k="vp">VP</button><button type="button" class="chip" data-k="wins">Wins</button><button type="button" class="chip" data-k="goals">Goals</button><button type="button" class="chip" data-k="winRate">Win rate</button><button type="button" class="chip" data-k="vpm">VP per match</button><button type="button" class="chip" data-k="matches">Matches</button></div>
+   <div id="sc-rank" class="panel flat tbx"></div></section></div>
+</SiteLayout>

@@ -1,0 +1,6 @@
+---
+// One lookbook section: heading block and a grid of proposals (default slot).
+interface Props { id: string; ico: string; title: string; sub: string }
+const { id, ico, title, sub } = Astro.props;
+---
+<section class="lsec" id={id}><div class="lh"><span class="ico">{ico}</span><div><h2>{title}</h2><p>{sub}</p></div></div><div class="grid"><slot /></div></section>
