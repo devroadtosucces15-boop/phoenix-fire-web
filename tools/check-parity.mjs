@@ -20,7 +20,7 @@ const list = all || re ? fs.readdirSync(ref).filter((f) => f.endsWith('.html') &
 
 // Deliberate differences from the original (docs/PARITY-DEVIATIONS.md): an aria-label that did not contain the visible text (WCAG 2.5.3) was removed
 // from these links and buttons, so their name now comes from their content. The label is ignored here; everything else must match.
-const A11Y_LABEL_DROPPED = /(^|\s)(pc-card|pc-marker|opl|scard|wtp)(\s|$)/;
+const A11Y_LABEL_DROPPED = /(^|\s)(pc-card|pc-marker|opl|scard|wtp|fm)(\s|$)/;
 const ws = (s) => s.replace(/\s+/g, ' ').trim();
 // SVG gradient / clip ids of the trophy cups count up across the whole build, so the numbers depend on page order: compare the shape only
 const normIds = (s) => s.replace(/\b(cg|cc)c\d+\b/g, '$1cN');
