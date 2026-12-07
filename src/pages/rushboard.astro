@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout group="stats" page="rushboard.html" title="Rush leaderboard">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="rushboard.css"><script is:inline src="rushboard.js" defer></script>
+  </Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">Global Rush · current season</div><h2>Rush <span class="gold-t">leaderboard</span></h2></div><div id="lb-clock" class="lb-clock"></div></header>
+   <div id="lb-msg" class="panel muted" data-lb-load>Loading the leaderboard…</div>
+   <div id="lb-kpi" class="lb-kpi"></div>
+   <p class="muted small" id="lb-mgr" hidden><a href="staff-controlcenter.html?tool=rushboard">Manage this in the Control Center</a></p></section>
+  <section class="sec" id="lb-adv-sec" hidden><header><div><span class="ribbon">What to do next</span></div></header><div id="lb-adv" class="lb-adv"></div></section>
+  <section class="sec" id="lb-ch-sec" hidden><header><div><span class="ribbon">The story so far</span></div></header>
+   <div class="chips" id="lb-tabs" role="tablist" aria-label="Chart"><button type="button" class="chip on" data-c="vp">VP vs rivals</button><button type="button" class="chip" data-c="rank">Rank</button><button type="button" class="chip" data-c="gap">Gaps</button><button type="button" class="chip" data-c="avg">VP per match</button></div>
+   <div class="panel flat lb-chart" id="lb-chart"></div></section>
+  <section class="sec" id="lb-tb-sec" hidden><header><div><span class="ribbon">The ladder</span></div></header><div id="lb-tb" class="panel flat tbx"></div></section>
+  <section class="sec" id="lb-hist-sec" hidden><header><div><span class="ribbon">Photos taken</span></div></header><div id="lb-hist" class="lb-hist"></div></section></div>
+</SiteLayout>

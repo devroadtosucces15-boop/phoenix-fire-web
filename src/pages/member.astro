@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout group="" page="member.html" title="Member">
+  <Fragment slot="head">
+    <script is:inline src="musicmodel.js" defer></script><script is:inline src="member.js" defer></script>
+  </Fragment>
+  <div class="wrap"><section class="sec"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Member profile</h1><div id="member-page" data-member-page><div class="panel" style="min-height:220px"><p class="muted">Loading the profile…</p></div></div></section></div>
+</SiteLayout>

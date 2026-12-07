@@ -1,0 +1,32 @@
+---
+// A stand-alone document without the site shell (design proposal pages): same head parts and theme scripts, no header, footer or tab bar.
+import { cfg } from '../lib/data';
+import { THEME_SCRIPTS } from '../lib/site/assets';
+import { pageMeta } from '../lib/seo/pageMeta';
+import firstVisit from '../scripts/inline/firstVisit';
+interface Props { title: string; page: string; bodyClass?: string; htmlAttrs?: Record<string, string> }
+const { title, page, bodyClass = '', htmlAttrs = {} } = Astro.props;
+const meta = pageMeta(page, `${title} · ${cfg.siteTitle}`);
+Astro.response.headers.set('x-plain-page', '1');
+const theme = String(cfg.theme ?? 'phoenix');
+---
+<!doctype html>
+<html lang="en" {...htmlAttrs}>
+<head>
+<script is:inline set:html={firstVisit}></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · {cfg.siteTitle}</title>
+<link rel="icon" href="crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<slot name="head" />
+<link rel="stylesheet" href={`${theme}.css`}>
+{meta.robots && <meta name="robots" content={meta.robots}>}
+</head>
+<body class={bodyClass}>
+<slot />
+<slot name="scripts" />
+{THEME_SCRIPTS.map((a) => <script is:inline src={`${a.js}.js`} defer={a.defer}></script>)}
+</body>
+</html>

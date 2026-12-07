@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout group="stats" page="scout.html" title="Player profile">
+  <Fragment slot="head">
+    <style is:inline>.sc-hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.sc-ovr{font:700 54px Oswald;color:var(--g2)}.sc-hero h2{margin:0}.sc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(min-width:700px){.sc-st{grid-template-columns:repeat(6,1fr)}}.sc-st div{display:flex;flex-direction:column;align-items:center;padding:12px 2px;border-radius:12px;background:var(--p3);border:1px solid var(--line);font:600 10px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.sc-st b{font:600 24px Oswald;color:#fff;letter-spacing:0}.sc-rad{display:grid;gap:8px;margin-top:18px}.sc-rad div{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:13px;color:var(--soft)}.sc-rad i{display:block;height:8px;border-radius:5px;background:linear-gradient(90deg,#c8352c,#efcf7a)}</style>
+  </Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:34px" id="sc-root"><div class="panel" style="text-align:center;padding:40px"><div style="font-size:38px">🔎</div><h3>Looking up player…</h3><p class="muted">Pick a player from <a href="players.html">the directory</a>.</p></div></section></div><script is:inline src="scout.js" defer></script>
+</SiteLayout>

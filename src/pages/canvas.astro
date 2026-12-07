@@ -1,0 +1,18 @@
+---
+import PlainLayout from '../layouts/PlainLayout.astro';
+import CanvasScene from '../components/sections/CanvasScene.astro';
+const V: [string, string, string, boolean][] = [
+  ['a', 'A · Midnight Pitch', 'Deep blue-black canvas with a faint floodlit pitch outline and soft red and gold light pools. Graphite glass cards with a bright top edge.', true],
+  ['b', 'B · Carbon & Crimson', 'True near-black with a carbon-fibre weave and a red glow at the base. Smoked-glass cards with a crimson hairline.', false],
+  ['c', 'C · Floodlight', 'Black stadium night with light beams falling from above and haze. Glossy black cards with a white rim light.', false],
+  ['d', 'D · Velvet Red Night', 'Oxblood-black canvas with gold dust. Red lacquer cards with a gold hairline. Most dramatic, least neutral.', false],
+];
+---
+<PlainLayout title="Canvas and cards" page="canvas.html" bodyClass="cvbody">
+<Fragment slot="head"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="canvas.css"></Fragment>
+<main class="cwrap"><span class="eyebrow">Canvas and card backgrounds</span><h1>What I would choose</h1>
+<p class="lead">Same real content on four darker canvases. Everything else (gloss, patterns, gold only for achievements) stays as you picked. <b>My pick is A.</b></p>
+<div class="why"><div><b>Why A</b><span>Your hardest-working surfaces are tables, pitches and player cards. A cool blue-black canvas keeps the gold cards and green pitch clean and lets red and gold read as light, not paint.</span></div><div><b>The rules</b><span>Canvas stays dark and calm. Cards are glossy graphite with a bright top edge. Red lacquer is for the one hero card on a page. Gold is reserved for achievements and the Hub key.</span></div></div>
+<div class="cmp">{V.map(([id, t, d, pick]) => <section class={`opt2${pick ? ' pick' : ''}`}><header><h2>{t}</h2>{pick ? <span class="rec">My pick</span> : null}</header><p>{d}</p><CanvasScene id={id} /></section>)}</div>
+<div class="why" style="margin-top:34px"><div><b>Formations</b><span>All 29 FC27 shapes stay in the database. The club's main shapes are the quick picks; the full set lives in the Tactics table (formation wall), the Studio and the Dugout lineup builder.</span></div><div><b>Tell me</b><span>Reply with the letter you want (A, B, C or D), or "A but with …". I will lock it in and build the full site on it.</span></div></div></main>
+</PlainLayout>
