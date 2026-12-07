@@ -1,0 +1,5 @@
+---
+import { latestUpdates, updateTitle, updateDate } from '../../lib/club/home';
+const ups = latestUpdates(4);
+---
+<section class="sec"><header><div><span class="ribbon">Latest game updates</span></div></header><div class="nw-ups">{ups.length ? ups.map((u) => (<a class="nw-up" href="updates.html"><b>{updateTitle(u)}</b><span class="muted tiny">{updateDate(u, { day: 'numeric', month: 'short', year: 'numeric' })}</span>{u.summary && <span class="muted small">{String(u.summary).slice(0, 140)}</span>}</a>)) : <p class="muted">No updates saved yet.</p>}</div></section>

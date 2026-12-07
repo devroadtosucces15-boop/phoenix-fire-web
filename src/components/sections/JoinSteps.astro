@@ -1,0 +1,4 @@
+---
+import { JOIN_STEPS } from '../../lib/club/join';
+---
+<section class="sec"><header><div><span class="ribbon">How it works</span></div></header><div class="grid g4" data-stagger>{JOIN_STEPS.map(([n, t, d]) => (<div class="panel"><div class="num gold-t" style="font-size:44px">{n}</div><h3>{t}</h3><p class="muted small">{d}</p></div>))}</div></section>

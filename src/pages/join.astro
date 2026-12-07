@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import JoinHero from '../components/sections/JoinHero.astro';
+import JoinRequirements from '../components/sections/JoinRequirements.astro';
+import JoinSteps from '../components/sections/JoinSteps.astro';
+import JoinForm from '../components/sections/JoinForm.astro';
+import JoinSquadOpen from '../components/sections/JoinSquadOpen.astro';
+import { recruitment } from '../lib/club/join';
+const { apply } = recruitment();
+---
+<SiteLayout title="Join" group="club" page="join.html" data={{ apply }}>
+  <Fragment slot="head"><script is:inline src="join.js" defer></script></Fragment>
+<div class="wrap"><JoinHero />
+  <section class="sec jn-status" data-join-status role="status" hidden></section>
+  <JoinRequirements />
+  <JoinSteps />
+  <JoinForm />
+  <section class="sec" data-join-contacts hidden><header><div><span class="ribbon">Who to talk to</span></div><p>The managers who read applications. Message one on Discord if you have a question first.</p></header><div class="grid g4 jn-ct" data-stagger></div></section>
+  <JoinSquadOpen />
+  <script is:inline>(function(){var b=document.querySelector('[data-open-squad]'),s=document.getElementById('squad');if(!b||!s)return;function open(go){s.hidden=false;b.setAttribute('aria-expanded','true');if(window.NorexArt)try{NorexArt.apply(s)}catch(e){}if(window.NorexMotion)try{NorexMotion.tilt()}catch(e){}if(go)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}function close(){s.hidden=true;b.setAttribute('aria-expanded','false');b.scrollIntoView({block:'center'})}b.addEventListener('click',function(e){e.preventDefault();s.hidden?open(true):close()});s.querySelector('[data-close-squad]').addEventListener('click',close);if(location.hash==='#squad')open(false)})();</script></div>
+</SiteLayout>

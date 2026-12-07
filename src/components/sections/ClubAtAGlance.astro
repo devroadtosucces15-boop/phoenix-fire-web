@@ -1,0 +1,7 @@
+---
+import Digits from '../widgets/Digits.astro';
+import FormWave from '../widgets/FormWave.astro';
+import { recent } from '../../lib/data';
+---
+<section class="sec" style="margin-top:8px"><header><div><span class="ribbon">Club at a glance</span></div><a class="btn ghost" href="stats.html">Full stats</a></header><div class="panel reveal"><Digits /></div>
+  <div class="panel reveal" style="margin-top:22px"><h3>Form · last {recent.length} games</h3><FormWave /></div></section>

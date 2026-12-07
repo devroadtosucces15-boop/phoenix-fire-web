@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SquadRoster from '../components/sections/SquadRoster.astro';
+import CardStack from '../components/widgets/CardStack.astro';
+---
+<SiteLayout title="Squad" group="club" page="squad.html" bodyClass="pg-squad">
+<div class="wrap"><SquadRoster />
+  <section class="sec"><header><div><span class="ribbon">Card stack</span></div><p>Every card in one stack: swipe sideways to move through the squad, tap a card to flip it and see their season.</p></header><CardStack /></section></div>
+</SiteLayout>

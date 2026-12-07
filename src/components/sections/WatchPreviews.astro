@@ -1,0 +1,6 @@
+---
+import VideoTile from '../widgets/VideoTile.astro';
+import { watchTiles } from '../../lib/club/watch';
+const { shorts, long } = watchTiles();
+---
+{shorts.length + long.length > 0 && (<section class="sec" data-wt-prev><header><div><span class="ribbon">Latest from the channels</span></div><p>Short previews play by themselves while they are on screen. Tap one to watch it properly.</p></header>{long.length > 0 && <div class="wtp-grid">{long.map((t) => <VideoTile t={t} />)}</div>}{shorts.length > 0 && <><h3 style="margin:26px 0 10px">Shorts</h3><div class="wtp-row">{shorts.map((t) => <VideoTile t={t} />)}</div></>}</section>)}

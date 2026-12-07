@@ -1,0 +1,10 @@
+---
+import SampleTag from '../ui/SampleTag.astro';
+import { cfg } from '../../lib/data';
+const inputStyle = 'width:100%;margin:4px 0 12px;padding:11px;border-radius:10px;background:var(--p3);border:1px solid var(--line2);color:#fff';
+---
+<div data-for="member owner" hidden><div class="grid g2"><form class="panel" onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false"><h3>Recommend a player</h3>
+   <label class="muted small">EA ID<input required style={inputStyle}></label>
+   <label class="muted small">Position<select style={inputStyle}>{(cfg.recruitment?.positions ?? []).map((p: string) => <option>{p}</option>)}</select></label>
+   <label class="muted small">Why do they fit?<textarea rows="3" style={inputStyle}></textarea></label><button class="btn">Send to the managers</button><p class="ok muted small" hidden style="margin-top:10px"><SampleTag text="PREVIEW" /> Nothing is sent from this local preview.</p></form>
+  <div class="panel"><h3>My recommendations</h3><p class="small"><a href="hub-squad.html#sq-scout">Track your recommendations in Squad</a></p><p class="muted"><SampleTag /> Sample rows: each moves through <b>Sent → Reviewing → Trial → Decision</b> and you are notified at each stage.</p>{['Sent', 'Reviewing', 'Trial'].map((s, i) => (<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)"><span>Sample player {i + 1}</span><span class="pill s">{s}</span></div>))}</div></div></div>

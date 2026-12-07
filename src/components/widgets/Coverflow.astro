@@ -1,0 +1,9 @@
+---
+// Cover-flow rail of player cards (behaviour in widgets.js, data-w="cover").
+import PlayerCard from '../cards/PlayerCard.astro';
+import { byOvr } from '../../lib/club/squad';
+import type { Player } from '../../lib/data';
+interface Props { list?: Player[] }
+const list = Astro.props.list ?? byOvr().slice(0, 12);
+---
+<div class="wx"><div class="rail cover" data-w="cover">{list.map((p) => (<div class="ci"><PlayerCard p={p} s={0.9} /></div>))}</div></div>

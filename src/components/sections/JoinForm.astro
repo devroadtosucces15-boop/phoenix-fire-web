@@ -1,0 +1,13 @@
+---
+import { POSITIONS_15 } from '../../lib/club/join';
+---
+<section class="sec" id="jform" data-join-form hidden><header><div><span class="ribbon">Short application</span></div><p>No account needed. A manager reads it and contacts you on Discord. Applying here does not replace the Discord step, it just puts you on the list sooner.</p></header>
+   <form class="panel jn-form" novalidate><input type="text" aria-label="Leave this field empty" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="jn-hp">
+    <label>EA ID / gamertag<input name="ea" maxlength="40" autocomplete="off" required placeholder="Your in-game name"></label>
+    <label>Platform<select name="platform" required><option value="">Choose…</option><option>PS5</option><option>Xbox</option><option>PC</option></select></label>
+    <fieldset><legend>Positions <small class="muted">(up to 3)</small></legend><div class="chips jn-pos">{POSITIONS_15.map((x) => <button type="button" class="chip" data-pos={x} aria-pressed="false">{x}</button>)}</div></fieldset>
+    <label>Your Discord username<input name="discord" maxlength="40" autocomplete="off" required placeholder="e.g. mike_fc"></label>
+    <label>Clips link <small class="muted">(optional, must start with https://)</small><input name="clips" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></label>
+    <label>Anything we should know? <small class="muted">(optional)</small><textarea name="note" maxlength="500" rows="3"></textarea></label>
+    <p class="jn-msg" role="status" aria-live="polite"></p>
+    <div class="chips"><button class="btn gold" type="submit">Send application</button></div></form></section>
