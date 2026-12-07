@@ -19,6 +19,8 @@ const re = matchGlob ? new RegExp('^' + matchGlob.replace(/[.+^${}()|[\]\\]/g, '
 const list = all || re ? fs.readdirSync(ref).filter((f) => f.endsWith('.html') && (all || re.test(f))) : pages;
 
 const ws = (s) => s.replace(/\s+/g, ' ').trim();
+// SVG gradient / clip ids of the trophy cups count up across the whole build, so the numbers depend on page order: compare the shape only
+const normIds = (s) => s.replace(/\b(cg|cc)c\d+\b/g, '$1cN');
 function tokens(html) {
   const out = []; const text = [], links = [];
   const walk = (n, trail) => {
@@ -27,7 +29,7 @@ function tokens(html) {
     if (n.nodeName === '#documentType') { out.push('<!doctype>'); return; }
     if (n.nodeName === '#document') { n.childNodes.forEach((c) => walk(c, trail)); return; }
     const tag = n.tagName;
-    const attrs = (n.attrs || []).filter((a) => !(a.name === 'class' && !a.value.trim())).map((a) => `${a.name}=${JSON.stringify(a.name === 'class' ? ws(a.value) : a.value)}`).sort();
+    const attrs = (n.attrs || []).filter((a) => !(a.name === 'class' && !a.value.trim())).map((a) => `${a.name}=${JSON.stringify(normIds(a.name === 'class' ? ws(a.value) : a.value))}`).sort();
     out.push(`<${tag}${attrs.length ? ' ' + attrs.join(' ') : ''}>`);
     if (tag === 'a') { const h = (n.attrs || []).find((a) => a.name === 'href'); if (h) links.push(h.value); }
     const kids = tag === 'template' ? n.content.childNodes : n.childNodes;

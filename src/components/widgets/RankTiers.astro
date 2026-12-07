@@ -1,0 +1,6 @@
+---
+interface Props { level?: number }
+const { level: lvl = -1 } = Astro.props;
+const TIERS: [string, string, string][] = [['Bronze', '#b0703c', '#5a3416'], ['Silver', '#cfd6e2', '#5e6779'], ['Gold', '#efcf7a', '#8a6212'], ['Elite', '#6ee7ff', '#1b5a74']];
+---
+<div class="wx"><div class="tiers">{TIERS.map(([n, a, b], i) => (<div class={`tr2${lvl >= 0 && i !== lvl ? ' off' : ''}`} style={`--i:${i}`}><svg viewBox="0 0 60 70"><defs><linearGradient id={`t${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color={a}/><stop offset="1" stop-color={b}/></linearGradient></defs><path d="M30 3l24 8v22c0 17-11 28-24 33C17 61 6 50 6 33V11z" fill={`url(#t${i})`} stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><text x="30" y="42" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="24" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="2" style="paint-order:stroke">{i + 1}</text></svg><b>{n}</b></div>))}</div></div>

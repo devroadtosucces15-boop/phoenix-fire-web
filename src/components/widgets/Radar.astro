@@ -1,0 +1,12 @@
+---
+// Radar chart of up to three players against the squad's best on each axis (drawn by widgets.js, data-w="radar").
+import type { Player } from '../../lib/data';
+import { regulars } from '../../lib/format/awards';
+interface Props { list?: Player[] }
+const T = regulars();
+const AX: [string, (p: Player) => number][] = [['Goals / game', (p) => p.goals / Math.max(1, p.gp)], ['Assists / game', (p) => p.assists / Math.max(1, p.gp)], ['Rating', (p) => p.rating], ['Passing', (p) => p.pass], ['Tackling', (p) => p.tackleRate], ['Win rate', (p) => p.win]];
+const list = Astro.props.list ?? T.slice().sort((a, b) => b.rating - a.rating).slice(0, 3);
+const mx = AX.map(([, f]) => Math.max(1e-9, ...T.map(f)));
+const data = { axes: AX.map((a) => a[0]), series: list.map((p) => ({ n: p.n, v: AX.map(([, f], i) => +(f(p) / mx[i]).toFixed(3)) })) };
+---
+<div class="wx"><div class="radar" data-w="radar" data-j={JSON.stringify(data)}></div></div>

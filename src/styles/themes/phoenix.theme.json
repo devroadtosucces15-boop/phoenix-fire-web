@@ -226,5 +226,8 @@
  "baseColors": {
   "red": "#c8352c",
   "ink": "#080b11"
+ },
+ "hero": {
+  "stars": 6
  }
 }

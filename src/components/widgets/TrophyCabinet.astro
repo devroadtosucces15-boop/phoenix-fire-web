@@ -1,0 +1,6 @@
+---
+import TrophyCup from './TrophyCup.astro';
+import { clubStats as C } from '../../lib/data';
+import { bestRun } from '../../lib/format/clubRuns';
+---
+<div class="wx"><div class="cabinet"><TrophyCup label="Division" value={'Div ' + (C.div || 1)} /><TrophyCup label="Best win run" value={bestRun()} /><TrophyCup label="Goals scored" value={C.gf} /><TrophyCup label="Promotions" value={(C as any).promotions ?? 0} /><TrophyCup label="Skill rating" value={C.sr} /><TrophyCup label="Next: Elite division" value="↑" dim /></div></div>

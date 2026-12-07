@@ -1,0 +1,8 @@
+---
+// One trophy in the cabinet. The gradient ids are unique per build so several cups can share a page.
+import { nextId } from '../../lib/format/idSeq';
+interface Props { label: string; value: string | number; dim?: boolean }
+const { label, value, dim = false } = Astro.props;
+const id = nextId('c');
+---
+<div class={`cab${dim ? ' dim' : ''}`}><svg viewBox="0 0 100 120" class="cup" aria-hidden="true"><defs><linearGradient id={`cg${id}`} x1="0" x2="1"><stop offset="0" stop-color="#a77a22"/><stop offset=".45" stop-color="#fff1c2"/><stop offset="1" stop-color="#c9993a"/></linearGradient><clipPath id={`cc${id}`}><path d="M25 10h50v30c0 20-12 32-25 34-13-2-25-14-25-34z"/><rect x="45" y="74" width="10" height="18"/><rect x="30" y="92" width="40" height="10" rx="3"/><rect x="24" y="102" width="52" height="12" rx="3"/></clipPath></defs><path d="M25 18H10c0 18 8 28 18 30M75 18h15c0 18-8 28-18 30" fill="none" stroke={`url(#cg${id})`} stroke-width="5" stroke-linecap="round"/><g fill={`url(#cg${id})`}><path d="M25 10h50v30c0 20-12 32-25 34-13-2-25-14-25-34z"/><rect x="45" y="74" width="10" height="18"/><rect x="30" y="92" width="40" height="10" rx="3"/><rect x="24" y="102" width="52" height="12" rx="3"/></g><g clip-path={`url(#cc${id})`}><rect class="shine" x="-40" y="0" width="30" height="130" fill="#fff" opacity=".55" transform="skewX(-20)"/></g></svg><b>{value}</b><u>{label}</u></div>

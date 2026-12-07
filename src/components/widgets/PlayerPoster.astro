@@ -1,0 +1,8 @@
+---
+import PlayerCard from '../cards/PlayerCard.astro';
+import { bestBy } from '../../lib/format/awards';
+import type { Player } from '../../lib/data';
+interface Props { p?: Player }
+const p = Astro.props.p ?? bestBy((x) => x.rating);
+---
+<div class="wx"><div class="poster"><div class="rays"></div><div class="pt"><span>PLAYER OF THE MONTH</span><PlayerCard p={p} s={0.78} /><b>{p.n}</b><em>{p.rating.toFixed(1)} average · {p.goals} goals · {p.assists} assists</em></div></div></div>
