@@ -1,0 +1,7 @@
+---
+// The "not open yet" panel of a bot feature that is behind an owner flag. `attr` is the data attribute the page script looks for (data-wl-off ...).
+interface Props { what: string; attr: string }
+const { what, attr } = Astro.props;
+const flag = { [attr]: '' };
+---
+<div {...flag} class="panel nx-off" hidden style="text-align:center"><h3>{what} isn’t open yet</h3><p class="muted">The managers are still testing it. It will show up here, and in the Hub, the moment it opens.</p><a class="btn ghost" href="hub.html" style="margin-top:10px">Back to My Locker</a></div>

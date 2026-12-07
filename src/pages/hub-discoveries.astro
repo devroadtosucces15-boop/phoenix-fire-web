@@ -1,0 +1,14 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import HubHead from '../components/sections/hub/HubHead.astro';
+import HubGate from '../components/sections/hub/HubGate.astro';
+import RoomIntro from '../components/sections/hub/RoomIntro.astro';
+import FlagOff from '../components/sections/hub/FlagOff.astro';
+import { hubBodyClass } from '../lib/hub/rooms';
+---
+<HubLayout title="Discoveries" page="hub-discoveries.html" bodyClass={hubBodyClass('hub-discoveries.html')}>
+  <Fragment slot="head"><HubHead /><script is:inline src="botpages.js" defer></script></Fragment>
+<RoomIntro title="Discoveries">Tricks, videos and patch details teammates found. Post yours in Discord with /share. A manager checks it, then it lands here.</RoomIntro><HubGate here="hub-discoveries.html" />
+  <div class="wrap" data-for="member owner" hidden data-discoveries><FlagOff what="Discoveries" attr="data-dc-off" />
+   <div data-dc-on hidden><div id="dc-feed" aria-live="polite" aria-busy="true"></div></div></div>
+</HubLayout>

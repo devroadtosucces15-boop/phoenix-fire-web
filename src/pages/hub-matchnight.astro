@@ -1,0 +1,21 @@
+---
+// Match night: one hero, a week strip, a swipeable vote, a rating deck. matchnight.js draws every panel from the member routes.
+import HubLayout from '../layouts/HubLayout.astro';
+import HubHead from '../components/sections/hub/HubHead.astro';
+import HubGate from '../components/sections/hub/HubGate.astro';
+import RoomIntro from '../components/sections/hub/RoomIntro.astro';
+import { hubBodyClass } from '../lib/hub/rooms';
+---
+<HubLayout title="Match Night" page="hub-matchnight.html" bodyClass={hubBodyClass('hub-matchnight.html')}>
+  <Fragment slot="head"><HubHead /><script is:inline src="tonight.js" defer></script><script is:inline src="matchnight.js" defer></script></Fragment>
+<RoomIntro title="Match night">Answer once, tap your days, vote and rate in a few swipes.</RoomIntro><HubGate here="hub-matchnight.html" />
+  <div class="wrap mn" data-for="member owner" hidden>
+   <div class="panel mn-hero reveal" id="mnhero"></div>
+   <nav class="chips mn-jump" aria-label="Match night sections"><a class="chip" href="#mn-week">📅 My week</a><a class="chip" href="#mn-motm">⭐ Man of the match</a><a class="chip" href="#mn-rate">✨ Ratings</a><a class="chip" href="#mn-plays">📋 Plays</a><a class="chip" href="#mn-rush">⚡ Rush log</a></nav>
+   <section class="sec mn-sec" id="mn-week"><header><div><span class="ribbon">📅 My week</span></div><p>Which days can you play? The managers plan the squad from this.</p></header><div id="mnweek"></div></section>
+   <section class="sec mn-sec" id="mn-motm"><header><div><span class="ribbon">⭐ Man of the match</span></div><p>One match at a time. Swipe the players and tap your pick.</p></header><div id="mnmotm"></div></section>
+   <section class="sec mn-sec" id="mn-rate"><header><div><span class="ribbon">✨ Rate your teammates</span></div><p>One player at a time. Averages feed the leaderboards.</p></header><div id="mnrate"></div></section>
+   <section class="sec sq-sec" id="mn-plays" style="margin-top:22px"><header><div><span class="ribbon">📋 Tonight’s plays</span></div><p>What the managers want the squad to know for the next match night. Study each one, then tick it off.</p></header><div id="mnplays" class="sq-mount"></div></section>
+   <section class="sec mn-sec" id="mn-rush"><div id="mnrush"></div><p class="small mn-more"><a href="rush.html">See every Rush result</a> <span class="muted">· Scores, top scorers and form, newest first.</span></p></section>
+  </div>
+</HubLayout>

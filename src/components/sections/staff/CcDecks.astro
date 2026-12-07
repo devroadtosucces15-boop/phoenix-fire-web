@@ -1,0 +1,6 @@
+---
+// The row of decks (SECTIONS).
+import { SECTIONS } from '../../../lib/staff/staffmanifest';
+import { CC_HREF } from '../../../lib/staff/ccdata';
+---
+<nav class="cx-decks" id="cxDecks" aria-label="Control Center decks">{SECTIONS.map(([id, title, emoji]: string[]) => <a class="cx-deck" href={`${CC_HREF}#deck-${id}`} data-deck={id}><i aria-hidden="true">{emoji}</i><span>{title}</span><b class="cx-n" data-dn={id} hidden></b></a>)}</nav>

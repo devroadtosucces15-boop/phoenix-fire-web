@@ -1,0 +1,5 @@
+---
+// The owner's "View as" strip, above the gate.
+const VIEWS = [['owner', 'Owner'], ['manager', 'Manager'], ['member', 'Member']];
+---
+<div class="cx-view" id="cxView" hidden><span id="cxViewL">View as</span><div role="group" aria-labelledby="cxViewL">{VIEWS.map(([v, n]) => <button type="button" data-view={v} aria-pressed={v === 'owner' ? 'true' : 'false'}>{n}</button>)}</div><small id="cxViewN">Display and requests only: your real permissions do not change.</small></div>

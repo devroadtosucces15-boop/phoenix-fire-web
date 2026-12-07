@@ -1,0 +1,9 @@
+---
+// The swipe deck: a stack of player cards (brought to life by widgets.js). Defaults to the six best-rated players.
+import PlayerCard from '../cards/PlayerCard.astro';
+import { players, type Player } from '../../lib/data';
+interface Props { list?: Player[] }
+const byOvr = players.filter((p) => p.ovr).sort((a, b) => (b.ovr ?? 0) - (a.ovr ?? 0));
+const { list = byOvr.slice(0, 6) } = Astro.props;
+---
+<div class="wx "><div class="deck" data-w="deck">{list.map((p) => <div class="dk"><PlayerCard p={p} s={0.95} link={false} /></div>)}</div><p class="hint">Tap the top card</p></div>

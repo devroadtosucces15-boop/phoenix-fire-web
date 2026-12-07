@@ -1,0 +1,18 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import HubHead from '../components/sections/hub/HubHead.astro';
+import HubGate from '../components/sections/hub/HubGate.astro';
+import RoomIntro from '../components/sections/hub/RoomIntro.astro';
+import FlagOff from '../components/sections/hub/FlagOff.astro';
+import { cfg } from '../lib/data';
+import { hubBodyClass } from '../lib/hub/rooms';
+---
+<HubLayout title="Music" page="hub-music.html" bodyClass={hubBodyClass('hub-music.html')}>
+  <Fragment slot="head"><HubHead /><link rel="stylesheet" href="music.css"><script is:inline src="musicmodel.js" defer></script><script is:inline src="music.js" defer></script></Fragment>
+<RoomIntro title="Music">The {cfg.siteTitle} DJ rooms: what is playing, what is queued and who is listening.</RoomIntro><HubGate here="hub-music.html" />
+  <div class="wrap" data-for="member owner" hidden data-music><FlagOff what="Music" attr="data-mu-off" />
+   <div data-mu-on hidden>
+    <p class="mu-note" data-mu-note hidden><span class="sample">SAMPLE</span><span data-mu-msg>The music bot isn’t connected yet. These rooms are made-up examples, but every button really works on them so you can try the player.</span></p>
+    <div class="mu-grid"><div class="mu-rooms" id="mu-rooms" role="group" aria-label="Music rooms" aria-busy="true"></div><div class="mu-room" id="mu-room" aria-live="polite"></div></div>
+   </div></div>
+</HubLayout>

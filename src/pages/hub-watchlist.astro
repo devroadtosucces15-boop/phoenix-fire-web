@@ -1,0 +1,14 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import HubHead from '../components/sections/hub/HubHead.astro';
+import HubGate from '../components/sections/hub/HubGate.astro';
+import RoomIntro from '../components/sections/hub/RoomIntro.astro';
+import FlagOff from '../components/sections/hub/FlagOff.astro';
+import { hubBodyClass } from '../lib/hub/rooms';
+---
+<HubLayout title="Watch list" page="hub-watchlist.html" bodyClass={hubBodyClass('hub-watchlist.html')}>
+  <Fragment slot="head"><HubHead /><script is:inline src="botpages.js" defer></script></Fragment>
+<RoomIntro title="Watch list">Pro Clubs videos from the creators the managers follow, sorted by topic. Tap Useful on the ones that helped you.</RoomIntro><HubGate here="hub-watchlist.html" />
+  <div class="wrap" data-for="member owner" hidden data-watchlist><FlagOff what="The Watch list" attr="data-wl-off" />
+   <div data-wl-on hidden><div class="chips" id="wl-topics" role="group" aria-label="Filter by topic"></div><div class="nxv-grid" id="wl-grid" aria-live="polite" aria-busy="true"></div></div></div>
+</HubLayout>

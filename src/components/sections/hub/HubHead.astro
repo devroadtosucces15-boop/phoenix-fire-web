@@ -1,0 +1,7 @@
+---
+// Head parts every Hub page carries: the Hub stylesheet and script, and the room map the ring menu draws from.
+import { roomsScript } from '../../../lib/hub/rooms';
+---
+<link rel="stylesheet" href="hubx.css">
+<script is:inline src="hubx.js" defer></script>
+<script is:inline set:html={roomsScript()}></script>

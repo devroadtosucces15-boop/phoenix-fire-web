@@ -1,0 +1,6 @@
+---
+// For each deck, the links of its tools: the shell shows the open deck's row and hides the others, so every tool is also a plain link without scripts.
+import { SECTIONS, TOOLS } from '../../../lib/staff/staffmanifest';
+import CcIcon from './CcIcon.astro';
+---
+{SECTIONS.filter(([id]: string[]) => id !== 'overview').map(([id, title]: string[]) => <nav class="cx-tools" data-deck={id} aria-label={`${title} tools`} hidden>{TOOLS.filter((t: any) => t.section === id).map((t: any) => <a class="cx-nav" href={t.href} data-tool={t.id} data-module={t.module} data-owner={t.owner ? '' : undefined}><CcIcon id={t.icon} /><span>{t.label}</span><b class="cx-n" data-n={t.id} hidden></b></a>)}</nav>)}

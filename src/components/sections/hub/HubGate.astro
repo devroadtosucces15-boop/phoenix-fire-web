@@ -1,0 +1,16 @@
+---
+// The guest gate: what is behind the door, one clear way in (shared by the landing and every room).
+import { players, matches } from '../../../lib/data';
+import { ROOMS } from '../../../lib/hub/rooms';
+interface Props { here?: string }
+const { here = 'hub.html' } = Astro.props;
+---
+<div data-for="guest" class="wrap gatewrap"><section class="gate reveal">
+ <div class="gate-crest" data-gyro><img src="crest.png" alt="" width="104" height="104"><span class="gate-key" aria-hidden="true">🔑</span></div>
+ <h2 class="gate-t">The Hub is for members</h2>
+ <p class="gate-s">Sign in with the Discord account you use in the club server. Your locker, RSVPs, votes and alerts open straight away.</p>
+ <div class="gate-stats"><span><b>{players.length}</b> players</span><span><b>{matches.length}</b> games on record</span><span><b>{ROOMS.length}</b> rooms</span></div>
+ <div class="gate-btns"><a class="btn gold big" data-login href="#">🎮 Sign in with Discord</a><a class="btn ghost big" href="join.html">✍️ Not a member yet? Join</a></div>
+ <p class="gate-dc" data-discord-hint hidden>📱 Opened inside Discord? Tap <b>•••</b> then <b>Open in browser</b> so you stay signed in.</p>
+ <div class="gate-rooms rv-g">{ROOMS.map(([h, i, t, d]) => <div class={`gate-room${h === here ? ' here' : ''}`}><span class="gr-i">{i}</span><b>{t}</b><small>{d}</small><span class="gr-lock" aria-label="Locked">🔒</span></div>)}</div>
+</section></div>

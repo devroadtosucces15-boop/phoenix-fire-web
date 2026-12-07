@@ -1,0 +1,50 @@
+---
+// My Locker: one set of mounts (mylocker.js, alerts.js, cardstudio.js and pages.js fill them by id) shown as six pages: the landing (card, summaries,
+// the button grid) and one page each for profile, stats, medals, Card Studio and alerts. The body class picks which sections show (locker.css);
+// every mount stays in the page so the scripts keep working.
+import HubLayout from '../../../layouts/HubLayout.astro';
+import HubHead from './HubHead.astro';
+import HubGate from './HubGate.astro';
+import SampleTag from '../../ui/SampleTag.astro';
+import LiveStrip from '../LiveStrip.astro';
+import RankTiers from '../../widgets/RankTiers.astro';
+import TrophyCabinet from '../../widgets/TrophyCabinet.astro';
+import { players } from '../../../lib/data';
+import { LK_PAGES, LK_BUTTONS, hubBodyClass, type LockerVariant } from '../../../lib/hub/rooms';
+interface Props { variant?: LockerVariant }
+const { variant = 'landing' } = Astro.props;
+const here = LK_PAGES[variant][0];
+const title = variant === 'landing' ? 'My Locker' : LK_PAGES[variant][1] + ' · My Locker';
+---
+<HubLayout title={title} page="hub.html" bodyClass={hubBodyClass('hub.html', 'lk-' + variant)} data={{ full: players }}>
+  <Fragment slot="head">
+    <HubHead />
+    <!-- old links such as hub.html#lk-alerts still land in the right place; runs on every locker page, so a section whose page hides it forwards to the page that shows it -->
+    <script is:inline>(function(){var m={'#lk-me':'hub-profile.html','#lk-streams':'hub-profile.html','#lk-mystats':'hub-stats.html','#lk-medals':'hub-medals.html','#lk-cards':'hub-cardstudio.html','#lk-alerts':'index.html#bell','#lk-alertset':'hub-alerts.html','#lk-unread':'index.html#bell'},t=m[location.hash];if(t&&location.pathname.split('/').pop()!==t)location.replace(t.indexOf('#')<0?t+location.search+location.hash:t)})()</script>
+    {variant === 'alerts' && <script is:inline>if(location.hash!=='#lk-alertset')location.replace('index.html#bell')</script>}
+    <link rel="stylesheet" href="tactics.css"><link rel="stylesheet" href="locker.css">
+    <script is:inline src="alerts.js" defer></script><script is:inline src="mylocker.js" defer></script><script is:inline src="botpages.js" defer></script><script is:inline src="tonight.js" defer></script><script is:inline src="cardstudio.js" defer></script>
+  </Fragment>
+<div class="wrap"><div class="lockplate"><span class="lp-rv" aria-hidden="true"></span><span class="lp-in"><i aria-hidden="true">🎽</i><b role="heading" aria-level="1">My Locker</b><small>your card · your numbers · your medals</small></span><span class="lp-rv" aria-hidden="true"></span></div></div>
+<HubGate here="hub.html" />
+  <div data-for="member owner" hidden>
+   <div id="noclaim" hidden class="wrap"><div class="panel" style="max-width:620px;margin:40px auto;text-align:center"><h3>Link your player to get your card</h3><p class="muted" style="margin:8px 0 14px">You are signed in, but your Discord is not linked to a club player yet. Link it in the live Hub, then come back and your locker opens with your own card.</p><a class="btn gold" href="members.html">Open the live Hub</a></div></div>
+   <section class="lockstage" id="lockstage"><div class="side l"><div class="panel reveal" id="nextpanel"><div class="eyebrow">🗓️ Next match night</div><h3 style="margin:6px 0">None scheduled</h3><p class="muted small">You'll be alerted here the moment the managers schedule one.</p><a class="btn ghost" href="hub-matchnight.html" style="margin-top:6px">Match Night</a></div>
+     <div class="panel reveal" style="--i:1" id="alertpanel"><div class="eyebrow"><span class="lk-bell" aria-hidden="true">🔔</span> Alerts</div><p class="muted small" style="margin-top:6px"><SampleTag /> No new alerts. Approvals, RSVPs and mentions appear here.</p></div>
+     </div>
+    <div id="cardslot"></div>
+    <div class="side r"><div class="panel reveal" id="mystats"></div><div class="panel reveal" style="--i:1" id="formpanel" hidden></div></div>
+    {variant !== 'landing' && <nav class="wrap lk-jump" aria-label="In your locker">{LK_BUTTONS.map(([h, i, t]) => <a href={h} aria-current={h === here ? 'page' : undefined}>{i} {t}</a>)}</nav>}</section>
+   <div class="wrap lk-below"><div class="panel reveal" style="--i:2" id="medalpanel" hidden></div></div>
+   <div class="wrap"><LiveStrip /></div>
+   <div class="wrap lk-prof"><section class="sec sq-sec" id="lk-me" style="margin-top:20px"><header><div><span class="ribbon">🪪 My profile</span></div><p>What teammates see on your card, hover card and in Team up. Only what you change is saved.</p></header><div id="lkme" class="sq-mount"></div></section>
+   <section class="sec sq-sec" id="lk-streams" data-mystreams hidden><header><div><span class="ribbon">📺 My streams</span></div><p>The channels on your profile, and whether you are on air right now.</p></header><div class="nxs-row" data-ms-row></div></section>
+   <section class="sec sq-sec" id="lk-mystats"><header><div><span class="ribbon">📊 My stats</span></div><p>Your League season and your all-time numbers, ranked against everyone with eight or more games.</p></header><div id="lkstats" class="sq-mount"></div></section>
+   <section class="sec sq-sec" id="lk-medals"><header><div><span class="ribbon">🏅 Badges and achievements</span></div><p>Achievements unlock from your games, votes and RSVPs. Badges are shout-outs from teammates.</p></header><div id="lkmedals" class="sq-mount"></div></section>
+   <section class="sec sq-sec" id="lk-cards"><header><div><span class="ribbon">🎨 Card Studio</span></div><p>Send one photo a month. A manager checks it, the club style draws it, and your face lands on every player card.</p></header><div id="lkcards" class="sq-mount"></div></section></div>
+   <div class="wrap lk-al2"><section class="sec sq-sec" id="lk-alerts" style="margin-top:20px"><header><div><span class="ribbon">🔔 Alerts inbox</span></div><p>Everything the club sent you, newest first. Open one to jump straight to it.</p></header><div id="lkinbox" class="sq-mount"></div></section>
+   <section class="sec sq-sec" id="lk-alertset"><header><div><span class="ribbon">⚙️ Alert settings</span></div><p>Pick how each kind of alert reaches you: a Discord DM, only here, or not at all.</p></header><div id="lkprefs" class="sq-mount"></div></section></div>
+   <div class="wrap"><section class="sec" data-disc-widget hidden style="margin-top:20px"><header><div><span class="ribbon">Discoveries</span></div><a class="btn ghost" href="hub-discoveries.html">See them all</a></header><div class="nxd-row" data-disc-row></div></section></div>
+   <div class="wrap"><section class="sec" style="margin-top:20px"><header><div><span class="ribbon">Your shape</span></div><p>How your game compares with the squad. Each axis is scaled to the best player.</p></header><div class="grid g2"><div class="panel reveal" id="myviz"></div><div class="panel reveal" style="--i:1"><h3>Your tier</h3><RankTiers /><h3 style="margin-top:16px">Trophy cabinet</h3><TrophyCabinet /></div></div></section></div>
+  </div>
+</HubLayout>
