@@ -14,4 +14,14 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run check
+      - run: npm test
       - run: npm run build
+      - run: npm run check-links
+      - run: npm run check-urls
+      - run: npx tsx --test tests/build-output.test.mjs
+      - name: Browser checks (accessibility, overflow) on a sample of pages
+        run: |
+          npx playwright-core install --with-deps chromium
+          node tools/check-pages.mjs dist --pages index.html,squad.html,results.html,stats.html,hub.html,design-system.html --widths 360,768,1280
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, retention-days: 3 }
