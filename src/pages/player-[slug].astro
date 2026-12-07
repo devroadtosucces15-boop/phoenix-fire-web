@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PlayerHero from '../components/sections/PlayerHero.astro';
+import PlayerSeasonPanels from '../components/sections/PlayerSeasonPanels.astro';
+import PlayerPerGame from '../components/sections/PlayerPerGame.astro';
+import PlayerRecentGames from '../components/sections/PlayerRecentGames.astro';
+import { players } from '../lib/data';
+import { getAppearances, getForm, pageKey } from '../lib/player/appearances';
+export function getStaticPaths() {
+  return players.map((p) => ({ params: { slug: pageKey(p) }, props: { p } }));
+}
+const { p } = Astro.props;
+const { slug } = Astro.params;
+const apps = getAppearances(p);
+const form = getForm(apps);
+---
+<SiteLayout group="club" page="squad.html" file={`player-${slug}.html`} title={p.n}>
+  <div class="wrap"><a class="muted small" href="squad.html" style="display:inline-block;margin:24px 0 0">← Squad</a>
+  <PlayerHero p={p} />
+  <PlayerSeasonPanels p={p} form={form} />
+  <PlayerPerGame p={p} apps={apps} />
+  <PlayerRecentGames apps={apps} /></div>
+</SiteLayout>

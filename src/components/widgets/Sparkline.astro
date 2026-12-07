@@ -1,0 +1,6 @@
+---
+import { sparkPoints, SPARK_W, SPARK_H } from '../../lib/player/sparkline';
+interface Props { vals: number[] }
+const pts = sparkPoints(Astro.props.vals);
+---
+{pts.length > 0 && <svg viewBox={`-4 -4 ${SPARK_W + 8} ${SPARK_H + 8}`} width="100%" height="56" aria-hidden="true"><polyline points={pts.map((q) => `${q.x},${q.y}`).join(' ')} fill="none" stroke="var(--g2)" stroke-width="2.4" stroke-linejoin="round"/>{pts.map((q) => <circle cx={q.x} cy={q.y} r="3" fill="#fff1c2"/>)}</svg>}
