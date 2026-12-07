@@ -1,0 +1,7 @@
+---
+// A small filter or label chip. With `href` it is a link, with `pressed` it is a toggle button, otherwise a plain label.
+interface Props { href?: string; pressed?: boolean; gold?: boolean }
+const { href, pressed, gold = false } = Astro.props;
+const cls = `chip${gold ? ' gold' : ''}${pressed ? ' on' : ''}`;
+---
+{href ? <a class={cls} href={href}><slot /></a> : pressed !== undefined ? <button class={cls} type="button" aria-pressed={pressed}><slot /></button> : <span class={cls}><slot /></span>}

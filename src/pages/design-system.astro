@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Chip from '../components/ui/Chip.astro';
+import Ribbon from '../components/ui/Ribbon.astro';
+import Panel from '../components/ui/Panel.astro';
+import StatTile from '../components/ui/StatTile.astro';
+import ResultPill from '../components/ui/ResultPill.astro';
+import Icon from '../components/ui/Icon.astro';
+import { ICON } from '../lib/site/icons';
+---
+<SiteLayout group="club" page="design-system.html" title="Design system">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="utilities.css">
+    <link rel="stylesheet" href="design-system.css">
+  </Fragment>
+  <div class="wrap">
+    <section class="sec" style="margin-top:34px">
+      <header><div><div class="eyebrow">Components</div><h2>Design system</h2></div></header>
+      <p class="muted">The building blocks every page uses. Colours come from the active theme; sizes from <code>tokens.css</code>.</p>
+      <h3 id="buttons">Buttons</h3>
+      <div class="cluster ds-row" data-testid="ds-buttons"><Button href="join.html">Apply for a trial</Button><Button href="results.html" variant="ghost">Results</Button><Button href="hub.html" variant="gold">Enter the Hub</Button><Button type="submit">Send</Button></div>
+      <h3 id="chips">Chips</h3>
+      <div class="cluster ds-row" data-testid="ds-chips"><Chip pressed={true}>All</Chip><Chip pressed={false}>Defenders</Chip><Chip gold>OVR 82</Chip><Chip href="squad.html">Squad</Chip></div>
+      <h3 id="ribbon">Ribbon and panel</h3>
+      <Panel reveal><Ribbon>Club at a glance</Ribbon><p class="muted">A panel holds one idea. It scrolls inside its own box when its content is wider.</p></Panel>
+      <h3 id="stats">Stat tiles and result pills</h3>
+      <div class="sb ds-row" data-testid="ds-stats"><StatTile value={12} label="Goals" cls="gold" /><StatTile value={7} label="Assists" /><StatTile value="8.1" label="Avg rating" /></div>
+      <div class="cluster ds-row"><ResultPill result="W" /><ResultPill result="D" /><ResultPill result="L" /></div>
+      <h3 id="icons">Icons</h3>
+      <div class="cluster ds-row" data-testid="ds-icons">{Object.keys(ICON).slice(0, 12).map((k) => <span class="ds-ico" title={k}><Icon name={k} size={24} /></span>)}</div>
+    </section>
+  </div>
+</SiteLayout>

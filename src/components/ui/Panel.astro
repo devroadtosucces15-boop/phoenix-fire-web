@@ -1,0 +1,6 @@
+---
+// A card-like surface. `reveal` fades it in on scroll (behaviour in motion.js).
+interface Props { as?: 'div' | 'section' | 'article'; reveal?: boolean; flat?: boolean; label?: string }
+const { as: Tag = 'div', reveal = false, flat = false, label } = Astro.props;
+---
+<Tag class={`panel${flat ? ' flat' : ''}${reveal ? ' reveal' : ''}`} aria-label={label}><slot /></Tag>

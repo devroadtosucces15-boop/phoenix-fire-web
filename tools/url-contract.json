@@ -376,5 +376,8 @@
    "name": "legacy-player-stub",
    "pattern": "^players/.+\\.html$"
   }
+ ],
+ "additions": [
+  "design-system.html"
  ]
 }

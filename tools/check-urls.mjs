@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.resolve(process.argv[2] || 'dist');
 const contract = JSON.parse(fs.readFileSync(path.join(root, 'tools/url-contract.json'), 'utf8'));
 const expected = new Set(contract.fixed);
+for (const f of contract.additions ?? []) expected.add(f); // pages and files added by the rebuild
 for (const m of matches) { expected.add(`match-${m.id}.html`); expected.add(`matches/${m.id}.html`); }
 for (const o of opponents) { expected.add(`opp-${o.id}.html`); expected.add(`clubs/${o.id}.html`); expected.add(`clubs/${o.id}-results.html`); }
 for (const p of players) { expected.add(`player-${String(p.k).replace(/[\\/]/g, '_')}.html`); if (p.id != null) expected.add(`players/${p.id}.html`); }

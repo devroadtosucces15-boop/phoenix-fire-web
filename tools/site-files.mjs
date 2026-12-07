@@ -31,6 +31,7 @@ export function emitSiteFiles({ out, withPages = false }) {
   fs.mkdirSync(out, { recursive: true });
   // 1. shared styles and scripts (themed), the demo pages
   copyThemed(path.join(root, 'src/styles/legacy'), out); copyThemed(path.join(root, 'src/scripts/legacy'), out); copyThemed(path.join(root, 'src/legacy/html'), out);
+  for (const f of ['tokens', 'base', 'utilities']) fs.copyFileSync(path.join(root, `src/styles/${f}.css`), path.join(out, `${f}.css`)); // the project's own design tokens, base and utilities
   // 2. theme layer: phoenix.css gets the brand tokens from the site config; theme scripts are already in the club's own colours
   const b = cfg.brand || {};
   const tokens = [['plate-top', b.plate?.top], ['plate-bottom', b.plate?.bottom], ['pal-top', b.palette?.top], ['pal-bottom', b.palette?.bottom], ['pal-veil', b.palette?.veil]];

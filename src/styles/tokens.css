@@ -1,0 +1,42 @@
+/* Design tokens. The shared stylesheets (style.css and friends) still define the original variables (--ink, --p0..--p3, --red, --g1..--g4 ...);
+   this file names the same values with the project's token naming (--category-name-step) and adds spacing, type and breakpoints.
+   Colours here are the base palette; the active theme (src/styles/themes/<theme>.css and .theme.json) remaps them at build time.
+   Breakpoints (custom properties cannot be used inside @media, so the values are also exported from src/lib/site/breakpoints.ts):
+   phone < 560px, tablet 820px, desktop 1100px, wide 1600px. */
+:root {
+  /* colour: surfaces (ink = page, panel steps get lighter) */
+  --color-ink: var(--ink, #080b11);
+  --color-panel-0: var(--p0, #0d1119);
+  --color-panel-1: var(--p1, #111722);
+  --color-panel-2: var(--p2, #171f2d);
+  --color-panel-3: var(--p3, #1f2a3c);
+  --color-line: var(--line, rgba(255, 255, 255, .075));
+  --color-line-strong: var(--line2, rgba(255, 255, 255, .14));
+  /* colour: text */
+  --color-text: var(--text, #eef2f9);
+  --color-text-soft: var(--soft, #9ba7bd);
+  --color-text-mute: var(--mute, #8591a8);
+  /* colour: accent (club colour) and gold */
+  --color-accent-500: var(--red, #c8352c);
+  --color-accent-400: var(--red2, #e0493f);
+  --color-gold-100: var(--g1, #fff1c2);
+  --color-gold-300: var(--g2, #efcf7a);
+  --color-gold-500: var(--g3, #c9993a);
+  --color-gold-700: var(--g4, #8a6a1c);
+  /* spacing (4px base) */
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem;
+  --space-gutter: clamp(16px, 4vw, 40px);
+  /* radii */
+  --radius-sm: 9px; --radius-md: 14px; --radius-lg: 18px; --radius-pill: 999px;
+  /* type: fluid scale */
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: Oswald, "Arial Narrow", Impact, sans-serif;
+  --text-sm: clamp(.78rem, .76rem + .1vw, .85rem);
+  --text-base: clamp(.92rem, .9rem + .15vw, 1rem);
+  --text-lg: clamp(1.1rem, 1rem + .5vw, 1.4rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.4rem);
+  --text-2xl: clamp(2.2rem, 1.6rem + 3vw, 4.5rem);
+  /* targets and breakpoints */
+  --target-min: 44px;
+  --bp-phone: 560px; --bp-tablet: 820px; --bp-desktop: 1100px; --bp-wide: 1600px;
+}

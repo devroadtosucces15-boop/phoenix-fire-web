@@ -1,0 +1,9 @@
+---
+// A real <a> or <button> in the site's button styles. Variants: default, ghost, gold.
+interface Props { href?: string; variant?: 'default' | 'ghost' | 'gold'; type?: 'button' | 'submit'; label?: string }
+const { href, variant = 'default', type = 'button', label } = Astro.props;
+const cls = `btn${variant === 'default' ? '' : ' ' + variant}`;
+---
+{href
+  ? <a class={cls} href={href} aria-label={label}><slot /></a>
+  : <button class={cls} type={type} aria-label={label}><slot /></button>}
