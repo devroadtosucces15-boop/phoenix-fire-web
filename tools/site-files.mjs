@@ -21,18 +21,18 @@ export function emitSiteFiles({ out, withPages = false }) {
   const W = (f, s) => { const d = path.join(out, f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, s); };
   const themed = (s) => applyTheme(s, THEME);
   // themed text copy of a folder (the shared base sources are re-coloured and re-named for the active theme, vendor files untouched)
-  const copyThemed = (srcDir, dstDir, { filter = () => true } = {}) => {
+  const copyThemed = (srcDir, dstDir, { filter = () => true, flat = false } = {}) => {
     for (const e of fs.readdirSync(srcDir, { withFileTypes: true })) {
       if (e.name.startsWith('.') || !filter(e.name)) continue;
       const from = path.join(srcDir, e.name), to = path.join(dstDir, e.name);
-      if (e.isDirectory()) { copyThemed(from, to, { filter }); continue; }
+      if (e.isDirectory()) { copyThemed(from, flat ? dstDir : to, { filter, flat }); continue; } // flat: browser scripts sit in feature folders in the source but are served from the site root
       fs.mkdirSync(dstDir, { recursive: true });
       if (/\.(m?js|css|html)$/.test(e.name) && !/vendor-/.test(e.name)) fs.writeFileSync(to, themed(fs.readFileSync(from, 'utf8'))); else fs.copyFileSync(from, to);
     }
   };
   fs.mkdirSync(out, { recursive: true });
   // 1. shared styles and scripts (themed), the demo pages
-  copyThemed(path.join(root, 'src/styles/legacy'), out); copyThemed(path.join(root, 'src/scripts/legacy'), out); copyThemed(path.join(root, 'src/legacy/html'), out);
+  copyThemed(path.join(root, 'src/styles/legacy'), out); for (const d of ['core', 'ui', 'features', 'vendor']) copyThemed(path.join(root, 'src/scripts', d), out, { flat: true }); copyThemed(path.join(root, 'src/legacy/html'), out);
   for (const f of ['tokens', 'base', 'utilities']) fs.copyFileSync(path.join(root, `src/styles/${f}.css`), path.join(out, `${f}.css`)); // the project's own design tokens, base and utilities
   // the demo pages are not Astro pages: give them the same head and tail parts the layout writes (first-visit script, theme css and scripts, robots / social tags)
   for (const f of fs.readdirSync(path.join(root, 'src/legacy/html'))) {

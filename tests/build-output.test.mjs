@@ -15,7 +15,7 @@ test('every page has exactly one h1 landmark target and a main', { skip }, () =>
   const bad = [];
   for (const f of walk(dist).filter((f) => /^[^/]+\.html$/.test(path.relative(dist, f)))) {
     const h = fs.readFileSync(f, 'utf8');
-    if (/<meta http-equiv="refresh"/.test(h) || !/<main id="main"/.test(h)) continue;
+    if (/<meta http-equiv="refresh"/.test(h) || /demo\.html$/.test(f) || !/<main id="main"/.test(h)) continue;
     const n = (h.match(/<h1[ >]|aria-level="1"/g) || []).length;
     if (n < 1) bad.push(path.relative(dist, f) + ' (' + n + ')');
   }

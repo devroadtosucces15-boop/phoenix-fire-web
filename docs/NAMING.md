@@ -17,3 +17,6 @@
 | Test id | data-testid | `data-testid="player-card"` |
 
 Rename a hook and the script that uses it in the same change.
+
+## Where the existing code deviates
+The first rebuild keeps the original browser class names and `data-*` hooks (they are a contract with `src/scripts`), so many classes are short (`pc-card`, `sbt`, `wx`). The `block__element--modifier` rule applies to new components. Rename a hook together with the script that uses it.
