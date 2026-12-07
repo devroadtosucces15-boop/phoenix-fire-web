@@ -38,7 +38,7 @@
       items.forEach((x, i) => { const w = x.offsetWidth || 1, dist = (x.offsetLeft + w / 2 - mid) / w, ad = Math.min(Math.abs(dist), 1.6);
         if (Math.abs(dist) < bd) { bd = Math.abs(dist); best = i; }
         x.style.transform = full() ? `perspective(1000px) translate3d(0,0,${(-ad * 110).toFixed(1)}px) rotateY(${(Math.max(-1, Math.min(1, dist)) * -26).toFixed(1)}deg) scale(${(1 - Math.min(ad, 1) * .26).toFixed(3)})` : `scale(${1 - Math.min(ad, 1) * .12})`;
-        x.style.opacity = (1 - Math.min(ad, 1.4) * .5).toFixed(3); x.style.zIndex = 10 - Math.round(ad * 3); });
+        x.style.opacity = (1 - Math.min(ad, 1.4) * .25).toFixed(3); x.style.zIndex = 10 - Math.round(ad * 3); });
       if (best !== cur) { cur = best; items.forEach((x, i) => { x.classList.toggle('on', i === cur); x.querySelector('a').tabIndex = i === cur ? 0 : -1; }); dots.forEach((dt, i) => { dt.classList.toggle('on', i === cur); dt.setAttribute('aria-current', i === cur); });
         $$('.rchip', wrap).forEach((ch, k, all) => { const nxt = all[k + 1] ? +all[k + 1].dataset.i : 1e9; ch.classList.toggle('on', cur >= +ch.dataset.i && cur < nxt); });
         if (full()) $$('.s-d,.s-crest', items[cur]).forEach((dg, k) => { dg.classList.remove('flap', 'pop'); void dg.offsetWidth; dg.style.animationDelay = (120 + (k % 2) * 110) + 'ms'; dg.classList.add(dg.classList.contains('s-d') ? 'flap' : 'pop'); }); } };
