@@ -1,0 +1,8 @@
+---
+import { SET_PIECES } from '../../lib/tactics/stats';
+interface Props { mode: 'league' | 'rush' }
+const { mode } = Astro.props;
+---
+<div class="panel reveal tx-sp" style="margin-top:22px"><h3 class="rv-c">🎯 Set pieces{mode === 'rush' ? ' and restarts' : ''}</h3><p class="muted small rv-c">EA does not record corners, free kicks or penalties, so there are no numbers here. The managers write our routines in the Handbook (members only). What each routine should cover:</p>
+<ul class="txsp rv-g">{SET_PIECES[mode].map(([i, a, b]) => <li><span>{i}</span><b>{a}</b><small class="muted">{b}</small></li>)}</ul>
+<a class="btn ghost" href={`hub-handbook.html#${mode}-setpieces`} style="margin-top:12px">📘 Open the Handbook</a></div>

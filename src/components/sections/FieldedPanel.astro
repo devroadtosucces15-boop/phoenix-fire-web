@@ -1,0 +1,17 @@
+---
+import { matches } from '../../lib/data';
+import { fielded, fieldedSplit as S, sumRec, winPct } from '../../lib/tactics/stats';
+import WdlBar from './WdlBar.astro';
+const top = fielded.slice(0, 7), rest = sumRec(fielded.slice(7));
+const kpis = [
+  { v: winPct(S.full), t: `win rate with a full 11 (${S.full.w}-${S.full.d}-${S.full.l} in ${S.full.p})` },
+  { v: winPct(S.short), t: `win rate playing short (${S.short.w}-${S.short.d}-${S.short.l} in ${S.short.p})` },
+  { v: winPct(S.humanGK), t: `with a human keeper (${S.humanGK.p} games)` },
+  { v: winPct(S.aiGK), t: `with an AI keeper (${S.aiGK.p} games)` },
+];
+---
+<div class="panel reveal tx-fielded" data-rv="flip"><h3 class="rv-c">📋 Line-ups we actually fielded</h3>
+<p class="muted small rv-c">Every league game is 11 against 11, but EA fills empty spots with AI players. This is the shape of the <b>humans</b> in each of our {matches.length} archived games, so you can see how often we play short and what it costs.</p>
+<div class="txf-kpi rv-g">{kpis.map((k) => <div><b data-count={k.v} data-suffix="%">{k.v}%</b><span>{k.t}</span></div>)}</div>
+<div class="tscroll"><table class="txf"><caption class="sr">Results by line-up shape</caption><thead><tr><th scope="col">Humans</th><th scope="col">Outfield shape</th><th scope="col">Keeper</th><th scope="col" class="r">Games</th><th scope="col">W-D-L</th><th scope="col" class="r">Goals</th><th scope="col" class="r">Win %</th></tr></thead><tbody class="rv-g">{top.map((r) => <tr><td><b class="num">{r.humans}</b>{r.humans < 11 && <Fragment> <small class="muted">+{11 - r.humans} AI</small></Fragment>}</td><td class="osw">{r.shape}</td><td>{r.gk ? '🧤 Human' : '🤖 AI'}</td><td class="r num">{r.p}</td><td><WdlBar w={r.w} d={r.d} l={r.l} /> <small class="num">{r.w}-{r.d}-{r.l}</small></td><td class="r num">{r.gf}:{r.ga}</td><td class="r num">{winPct(r)}%</td></tr>)}{rest.p ? <tr class="muted"><td colspan="3">{fielded.length - 7} other line-ups</td><td class="r num">{rest.p}</td><td><WdlBar w={rest.w} d={rest.d} l={rest.l} /> <small class="num">{rest.w}-{rest.d}-{rest.l}</small></td><td class="r num">{rest.gf}:{rest.ga}</td><td class="r num">{winPct(rest)}%</td></tr> : null}</tbody></table></div>
+<p class="muted tiny">Lines come from the position EA records for each player in each match (keeper, defender, midfielder, forward). EA keeps the last few games per mode, so the archive starts when the site started collecting.</p></div>

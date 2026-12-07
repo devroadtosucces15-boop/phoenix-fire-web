@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import RelatedBlock from '../components/sections/RelatedBlock.astro';
+import BuildsArchetypes from '../components/sections/BuildsArchetypes.astro';
+import { game } from '../lib/data';
+const cap = game.levelCap ?? {};
+const tabs = [['b', '🛠️', 'Builder'], ['p', '🏆', 'Pro builds'], ['m', '📂', 'My builds'], ['a', '🧬', 'Archetypes']];
+---
+<SiteLayout group="tactics" page="builds.html" title="Builds">
+  <Fragment slot="head"><script is:inline src="build-math.js" defer></script><script is:inline src="builds.js" defer></script></Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:30px"><header><div><div class="eyebrow">FC 27 · {(game.archetypes ?? []).length} archetypes · max level {cap.value ?? '–'}</div><h2>Builds</h2></div><div class="chips" id="bt" role="tablist" aria-label="Builds">{tabs.map(([k, i, l], n) => <button type="button" role="tab" class={`chip${n ? '' : ' on'}`} aria-selected={n ? "false" : "true"} data-t={k}>{i} {l}</button>)}</div></header>
+  <div id="bx" data-version={game.version ?? ''}>
+  <div data-pane="b"><div id="bxb" class="sq-mount" aria-busy="true"><div class="panel bx-load"><span class="sk" style="height:220px"></span></div></div></div>
+  <div data-pane="p" hidden><div id="bxp" class="sq-mount"></div></div>
+  <div data-pane="m" hidden><div id="bxm" class="sq-mount"></div></div>
+  <div data-pane="a" hidden><BuildsArchetypes /></div></div>
+  <noscript><p class="muted">The builder needs JavaScript.</p></noscript></section></div><RelatedBlock topic="builds" byPosition />
+</SiteLayout>

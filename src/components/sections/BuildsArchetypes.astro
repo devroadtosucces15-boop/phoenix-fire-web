@@ -1,0 +1,11 @@
+---
+import { game } from '../../lib/data';
+import { archUse, archMax } from '../../lib/tactics/stats';
+const groups: any[] = game.archetypeGroups ?? [];
+const top = [...archUse].sort((a, b) => b[1].apps - a[1].apps).slice(0, 3);
+const cap = game.levelCap ?? {};
+const plural = (n: number) => (n === 1 ? '' : 's');
+---
+<p class="muted" style="max-width:760px">Every archetype is unlocked from the start, and levelling one unlocks Masteries. ★ marks the attributes each archetype is built around.</p>
+{top.length ? <div class="panel reveal" style="margin-top:16px"><h3 class="rv-c">🧬 What our players actually build</h3><p class="muted small rv-c">From the archetype EA records for every player in every archived match.</p><div class="txf-kpi rv-g">{top.map(([n, u]) => <div><b class="num">{u.apps}</b><span><b>{n}</b><br />{u.who.size} player{plural(u.who.size)} · ⭐ {u.rating}</span></div>)}</div></div> : null}
+{groups.map((g) => <Fragment><h3 style="margin:22px 0 10px">{g.name}</h3><div class="grid g4" data-stagger>{(game.archetypes ?? []).filter((a: any) => a.group === g.id).map((a: any) => { const u = archUse.get(a.name); return <div class="panel bx-ac"><div class="osw gold-t" style="font-size:24px">{a.name}</div><div class="muted small">{g.name.replace(/s$/, '')} archetype{a.positions?.length ? ` · ${a.positions.join(' ')}` : ''}</div>{u ? <div class="bld-use"><b class="num">{u.apps}</b> apps · {u.who.size} player{plural(u.who.size)}<i style={`--w:${Math.round(u.apps / archMax * 100)}%`}></i></div> : <div class="bld-use muted">Not used in the archive yet</div>}{a.signature?.length ? <div class="bx-sig">{a.signature.map((x: string) => <span>★ {x}</span>)}</div> : null}<a class="btn ghost sm bx-try" href={`#a=${encodeURIComponent(a.id)}&l=${cap.value ?? 1}`} data-bxtry={a.id}>🛠️ Build one</a></div>; })}</div></Fragment>)}

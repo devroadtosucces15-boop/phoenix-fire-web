@@ -1,0 +1,4 @@
+---
+import { PITCH_FINISHES } from '../../lib/tactics/stats';
+---
+<div class="chips pfin"><span class="muted small">Pitch finish</span>{PITCH_FINISHES.map(([k, l]) => <button class="chip" data-pf={k}>{l}</button>)}</div>

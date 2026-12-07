@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PitchFinish from '../components/sections/PitchFinish.astro';
+import SampleTag from '../components/ui/SampleTag.astro';
+import { formations, xiKeys } from '../lib/tactics/stats';
+---
+<SiteLayout group="tactics" page="studio.html" title="Studio" data={{ formations: formations.formations, xi: xiKeys }}>
+  <Fragment slot="head"><script is:inline src="pitch.js" defer></script><link rel="stylesheet" href="tactics.css"></Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:30px"><header><div><div class="eyebrow">Chalkboard · drag the players</div><h2>Tactics studio</h2></div>
+  <div class="chips" id="smode"><button class="chip on" data-mode="league">🏆 League</button><button class="chip" data-mode="rush">⚡ Rush</button></div></header>
+  <PitchFinish /><div class="chips"><span class="muted small" id="sfl">Formation</span><select id="sform" aria-label="Formation" class="chip" style="padding:8px 12px"></select><span class="muted tiny">All {formations.formations.length} FC27 shapes</span></div><div class="chips"><span class="muted small">Keyframes</span><span id="kfs"></span><button class="chip" id="kfAdd">＋ Capture</button><button class="chip gold" id="kfPlay">▶ Play</button><button class="chip" id="kfReset">↺ Reset</button></div>
+  <div class="reveal"><ol class="txsteps rv-g"><li><b>1 · Set up</b><small class="muted">Pick League or Rush and a formation. Our usual XI fills the League slots.</small></li><li><b>2 · Capture</b><small class="muted">Drag players to the start, press ＋ Capture, move them, capture again.</small></li><li><b>3 · Play</b><small class="muted">Press ▶ Play to watch the run. Use it to explain a corner or a press on Match Night.</small></li></ol></div>
+  <div id="board" style="margin-top:22px"></div>
+  <p class="muted small">Drag any marker: it stays inside the lines. Capture a keyframe, move the players, capture again, then press play to see the movement. <SampleTag text="SAMPLE BOARD" /> Plays are saved in this browser only in the preview.</p></section></div>
+</SiteLayout>

@@ -1,0 +1,7 @@
+---
+import { lineStats, LN } from '../../lib/tactics/stats';
+---
+<div class="panel reveal tx-lines"><h3 class="rv-c">📊 How each line actually plays</h3><p class="muted small rv-c">Per appearance across the archive. Use it to pick roles: a line that loses the ball a lot needs safer roles, and a line that creates goals can take more risk.</p>
+<div class="grid g4 rv-g">{lineStats.map((s) => <div class="txl"><div class="txl-h"><span>{LN[s.line][0]}</span><b>{LN[s.line][1]}</b><small class="muted">{s.apps} apps · {s.games} games</small></div>
+ <dl><div><dt>Avg rating</dt><dd class="num">{s.rating ?? '–'}</dd></div><div><dt>Goals</dt><dd class="num">{s.goals}</dd></div><div><dt>Assists</dt><dd class="num">{s.assists}</dd></div><div><dt>{s.line === 'GK' ? 'Saves' : 'Tackles won'}</dt><dd class="num">{s.line === 'GK' ? s.saves : s.tm}</dd></div><div><dt>Pass %</dt><dd class="num">{s.pass ?? '–'}{s.pass != null ? '%' : ''}</dd></div><div><dt>Tackle %</dt><dd class="num">{s.tackle ?? '–'}{s.tackle != null ? '%' : ''}</dd></div></dl>
+ <div class="txl-who">{s.who.map(([n, c]) => <span class="pill">{n} <b class="num">{c}</b></span>)}</div></div>)}</div></div>
