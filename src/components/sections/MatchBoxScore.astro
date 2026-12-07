@@ -1,0 +1,11 @@
+---
+// One team's box score table, with EA's decoded event columns when the side carries them.
+import PlayerChip from '../cards/PlayerChip.astro';
+import { ini, rcls, buildBoxTable, BOX_HEAD } from '../../lib/matches/view';
+import type { L } from '../../lib/matches/view';
+import { slug } from '../../lib/format/html';
+interface Props { lines: L[]; us: boolean }
+const { lines, us } = Astro.props;
+const t = buildBoxTable(lines, us);
+---
+<div class="tscroll"><table class="tb mt"><caption class="sr">Match history</caption><thead><tr>{BOX_HEAD.map((h) => <th scope="col">{h}</th>)}{t.evHead.map((e) => <th class="evc" title={e.long}>{e.h}</th>)}</tr></thead><tbody>{t.rows.map(({ l, p, cells }) => (<tr><td class="tn">{p ? <PlayerChip p={p} s={0.5} /> : <span class="fini sm">{ini(l.n)}</span>}{p ? <a href={`player-${slug(p.k)}.html`} class="fit" title={l.n}>{l.n}</a> : <span class="fit" title={l.n}>{l.n}</span>}</td><td class="muted">{l.line}</td><td><b class={`rt ${rcls(l.rating)}`}>{l.rating ? l.rating.toFixed(1) : '–'}</b></td><td>{l.goals || ''}</td><td>{l.assists || ''}</td><td>{l.sa || ''}</td><td>{l.shots || ''}</td><td>{l.pm}/{l.pa}</td><td>{l.drb || ''}</td><td>{l.tm}/{l.ta}</td><td>{l.saves || ''}</td><td>{l.mom ? '🏅' : ''}{l.red ? '🟥' : ''}</td>{cells.map((c) => (c.total == null ? <td class="evc muted">–</td> : <td class="evc" data-t={c.total} data-p={c.p90 != null ? c.p90 : undefined}>{c.total}</td>))}</tr>))}</tbody>{t.hasEv && <tfoot><tr class="tteam"><td class="tn muted">Team (event data)</td><td colspan="11"></td>{t.evTot.map((e) => (e.pos ? <td class="evc">{e.v}</td> : <td class="evc" data-t={e.t}>{e.v}</td>))}</tr></tfoot>}</table></div>{t.hasEv && <p class="muted tiny" style="margin:8px 0 0">Fwd = forward passes completed · Int = interceptions · Won / Lost = possession won / lost · Aer = aerial duels won · Pos% = share of the game in position. From EA's event counters for {t.cov.have} of {t.cov.all} players; a dash means EA sent none for that player.</p>}

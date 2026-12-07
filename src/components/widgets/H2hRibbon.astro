@@ -1,0 +1,8 @@
+---
+// Head-to-head ribbon: every meeting with an opponent, oldest to newest.
+import { matches, fmtDate } from '../../lib/data';
+interface Props { oppId: string }
+const { oppId } = Astro.props;
+const ms = matches.filter((m) => m.oppId === oppId).slice().reverse();
+---
+<span class="h2h">{ms.map((m) => <i class={m.res} title={`${fmtDate(m.t)} · ${m.gf}–${m.ga}`}></i>)}</span>

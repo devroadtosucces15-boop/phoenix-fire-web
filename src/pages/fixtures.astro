@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import FixtureMonth from '../components/sections/FixtureMonth.astro';
+import { buildFixtureMonths } from '../lib/matches/view';
+const months = buildFixtureMonths();
+---
+<SiteLayout group="matches" page="fixtures.html" title="Fixtures">
+  <Fragment slot="head">
+    <style is:inline>.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal>span{font:600 11px Inter;color:var(--mute);letter-spacing:.1em}.day{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border-radius:12px;background:var(--p1);border:1px solid var(--line);font-size:12px;color:var(--mute);position:relative}.day b{font:600 13px Inter}.day.played{background:linear-gradient(180deg,#1c2536,#131a27);color:#fff;border-color:var(--line2);transition:.3s cubic-bezier(.2,.9,.2,1)}.day.played:hover{transform:translateY(-3px) scale(1.06);border-color:var(--g2);box-shadow:0 10px 22px rgba(0,0,0,.5)}.day span{font:700 10px Oswald;border-radius:6px;padding:0 6px}.day span.w{background:#12331f;color:#4be08a}.day span.l{background:#3a1613;color:#ff7d72}.day span.d{background:#332b12;color:var(--g2)}</style>
+  </Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">Match nights</div><h2>Fixtures</h2></div><p>Every night we played, from the club archive. Upcoming nights appear here once the managers schedule them in the Hub.</p></header>
+  <div class="panel reveal" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-color:rgba(239,207,122,.35)"><div style="font-size:38px">🗓️</div><div style="flex:1;min-width:220px"><h3 style="margin:0">Next match night</h3><p class="muted">No match night is scheduled right now.</p></div><a class="btn gold" data-hub href="hub-matchnight.html">🔑 RSVP in the Hub</a></div>
+  <div class="grid g2" style="margin-top:20px" data-stagger>{months.map((mo) => <FixtureMonth month={mo} />)}</div>
+  <p class="muted small" style="margin-top:12px"><span class="pill w">●</span> won · <span class="pill d">●</span> drawn · <span class="pill l">●</span> a loss that night. Tap a day to open the match.</p></section></div>
+</SiteLayout>

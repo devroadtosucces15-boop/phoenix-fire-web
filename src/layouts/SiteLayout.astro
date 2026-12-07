@@ -6,10 +6,10 @@ import SiteHeader from '../components/layout/SiteHeader.astro';
 import SubNav from '../components/layout/SubNav.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import TabBar from '../components/layout/TabBar.astro';
-interface Props { title: string; group?: string; page?: string; bodyClass?: string; data?: Record<string, unknown> }
-const { title, group = '', page = '', bodyClass = '', data = {} } = Astro.props;
+interface Props { title: string; group?: string; page?: string; file?: string; bodyClass?: string; data?: Record<string, unknown> }
+const { title, group = '', page = '', file = '', bodyClass = '', data = {} } = Astro.props;
 ---
-<BaseLayout title={title} group={group} page={page} bodyClass={bodyClass} data={data}>
+<BaseLayout title={title} group={group} page={page} file={file} bodyClass={bodyClass} data={data}>
   <slot name="head" slot="head" />
   <SkipLink />
   <SiteHeader group={group} page={page} />

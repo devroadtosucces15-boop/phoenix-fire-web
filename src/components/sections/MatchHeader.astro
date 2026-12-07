@@ -1,0 +1,22 @@
+---
+// Match hero: both teams, scorers, score, result pill, tags, view switch and the result-graphic data.
+import TeamCrest from '../ui/TeamCrest.astro';
+import ResultPill from '../ui/ResultPill.astro';
+import { clubStats as C, fmtDate } from '../../lib/data';
+import type { Match } from '../../lib/data';
+import { matchTags } from '../../lib/format/player';
+import { TYPE, scorersOfSide, poster } from '../../lib/matches/view';
+interface Props { m: Match }
+const { m } = Astro.props;
+const type = TYPE[m.type] ?? 'Match';
+const posterJson = JSON.stringify(poster(m, fmtDate(m.t, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), matchTags(m).slice(0, 3).map(([e, l]) => e + ' ' + l))).replace(/</g, '\\u003c');
+const sides = [scorersOfSide(m.lines as any), scorersOfSide((m.olines || []) as any)];
+---
+<section class={`panel mhero ${m.res} reveal`} style="view-transition-name:mcard">
+ <div class="eyebrow">{type} · {fmtDate(m.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+ <div class="mh-grid"><div class="mh-t"><img src="crest.png" alt="" width="84" height="84"><div class="osw mh-n">{C.name}</div><ul class="mh-sc">{sides[0].map((l) => <li>⚽ {l.n}{l.goals > 1 && <Fragment> <em>×{l.goals}</em></Fragment>}</li>)}</ul></div>
+ <div class="mh-mid"><div class="num mh-score">{m.gf}<span>:</span>{m.ga}</div><ResultPill result={m.res} /></div>
+ <div class="mh-t"><TeamCrest crest={m.crest} name={m.opp} size={84} /><div class="osw mh-n">{m.opp}</div><ul class="mh-sc">{sides[1].map((l) => <li>⚽ {l.n}{l.goals > 1 && <Fragment> <em>×{l.goals}</em></Fragment>}</li>)}</ul></div></div>
+ <div class="mtags big" style="margin-top:16px;justify-content:center">{matchTags(m).map(([e, l]) => <span class="mtag">{e} <small>{l}</small></span>)}</div>
+ <div class="mh-act"><div class="seg" role="tablist" aria-label="Match view"><button type="button" role="tab" class="on" aria-selected="true" data-mv="field">🏟️ Field</button><button type="button" role="tab" aria-selected="false" data-mv="table">📋 Box score</button></div><button type="button" class="btn ghost" id="mposter">⬇️ Result graphic</button></div>
+ <script type="application/json" id="mposterdata" is:inline set:html={posterJson}></script></section>

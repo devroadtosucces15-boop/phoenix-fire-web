@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import TeamCrest from '../components/ui/TeamCrest.astro';
+import MatchHeader from '../components/sections/MatchHeader.astro';
+import MatchPitch from '../components/sections/MatchPitch.astro';
+import MatchSide from '../components/sections/MatchSide.astro';
+import MatchBoxScore from '../components/sections/MatchBoxScore.astro';
+import { clubStats as C, matches } from '../lib/data';
+export function getStaticPaths() { return matches.map((m) => ({ params: { id: String(m.id) }, props: { m } })); }
+const { m } = Astro.props;
+const hasEv = !!((m.intel as any)?.us || (m.intel as any)?.opp);
+---
+<SiteLayout file={`match-${m.id}.html`} group="matches" page="results.html" title={`${C.name} ${m.gf}-${m.ga} ${m.opp}`}>
+  <div class="wrap"><a class="muted small" href="results.html" style="display:inline-block;margin:24px 0 0">← Results</a>
+  <MatchHeader m={m} />
+  <div id="mv-field" class="mv">
+   <div class="mfield-grid">
+    <MatchPitch m={m} />
+    <MatchSide m={m} />
+   </div></div>
+  <div id="mv-table" class="mv" hidden>
+   {hasEv && <div class="evmode"><div class="seg sm" role="tablist" aria-label="Event columns"><button type="button" role="tab" class="on" aria-selected="true" data-evm="t">Match totals</button><button type="button" role="tab" aria-selected="false" data-evm="p">Per 90</button></div><span class="muted tiny">Per 90 appears for players with 10+ minutes.</span></div>}
+   <div class="panel flat reveal"><h3><img src="crest.png" alt="" width="22" height="22" style="vertical-align:-5px"> {C.name}</h3><MatchBoxScore lines={m.lines as any} us={true} /></div>
+   <div class="panel flat reveal" style="margin-top:22px"><h3><TeamCrest crest={m.crest} name={m.opp} size={22} /> {m.opp}</h3><MatchBoxScore lines={(m.olines || []) as any} us={false} /></div></div>
+  <p class="muted small" style="margin:14px 0 0">Every number comes from EA's match record. EA lists each player as GK, DEF, MID or FWD (not an exact spot) and does not publish a possession percentage or a goal timeline, so those are not shown. Where EA sent its event counters, the event data panel and the box score count possession won and lost, passes by direction, interceptions and aerial duels from them, as totals and per 90. AI teammates are not recorded by EA.</p></div>
+</SiteLayout>

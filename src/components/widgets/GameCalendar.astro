@@ -1,0 +1,8 @@
+---
+// Calendar heat map: one cell per day, shaded by games played, tinted by how the day went.
+import { buildCalendar } from '../../lib/matches/widgetData';
+const c = buildCalendar();
+---
+<div class="wx"><div class="cal"><div class="calgrid"><div class="cdays"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>{c.cols.map((col, i) => (<div class="ccol"><b>{c.months[i]}</b>{col.map((x) => <i class={x.cls} title={x.title} data-h={x.href} data-day={x.day}></i>)}</div>))}</div>
+<div class="cleg"><span><i class="w lv3"></i> good day</span><span><i class="d lv3"></i> level</span><span><i class="l lv3"></i> tough day</span><span class="muted">darker = more games</span></div>
+<p class="wnote">{c.note}</p></div></div>

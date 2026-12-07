@@ -1,0 +1,6 @@
+---
+import type { FixtureMonth } from '../../lib/matches/view';
+interface Props { month: FixtureMonth }
+const { month } = Astro.props;
+---
+<div class="panel reveal"><h3>{month.title}</h3><div class="cal"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>{Array.from({ length: month.offset }).map(() => <i></i>)}{month.days.map((x) => (x.ms ? <a class="day played" href={`match-${x.ms[0].id}.html`} title={x.title}><b>{x.d}</b><span class={x.cls}>{x.ms.length}</span></a> : <i class="day"><b>{x.d}</b></i>))}</div></div>

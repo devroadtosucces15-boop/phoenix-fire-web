@@ -1,0 +1,13 @@
+---
+import TeamCrest from '../ui/TeamCrest.astro';
+import ResultPill from '../ui/ResultPill.astro';
+import MatchTagChips from '../ui/MatchTagChips.astro';
+import { fmtDate } from '../../lib/data';
+import type { Match } from '../../lib/data';
+import { TYPE, buildEvSide } from '../../lib/matches/view';
+import { clubStats as C } from '../../lib/data';
+interface Props { m: Match; i: number }
+const { m, i } = Astro.props;
+const sides = [['l', buildEvSide(m.lines as any)], ['r', buildEvSide(m.olines as any)]] as const;
+---
+<a class="rrow reveal" style={`--i:${Math.min(i, 10)}`} href={`match-${m.id}.html`} data-res={m.res} data-day={Math.floor(m.t / 86400)} data-gf={m.gf} data-ga={m.ga} data-opp={m.opp} data-type={m.type}><span class="rd">{fmtDate(m.t)}</span><span class="rt"><TeamCrest own size={30} /> {C.name.replace(' FC', '')}</span><span class={`rs num ${m.res}`}>{m.gf}<i>:</i>{m.ga}</span><span class="rt r">{m.opp} <TeamCrest crest={m.crest} name={m.opp} size={30} /></span><span class="rp"><ResultPill result={m.res} /><small class="muted">{TYPE[m.type] ?? m.type}</small><span class="mtags"><MatchTagChips m={m} max={3} /></span></span>{m.gf + m.ga ? (<span class="evs">{sides.map(([side, s]) => (<span class={`ev ${side}`}>{s.goals.map((l) => <span class="eg">⚽ <b>{l.n}</b>{l.k > 1 && <em>×{l.k}</em>}</span>)}{s.assists.map((l) => <span class="ea">🅰️ <b>{l.n}</b>{l.k > 1 && <em>×{l.k}</em>}</span>)}</span>))}</span>) : null}</a>
