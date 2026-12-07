@@ -1,0 +1,6 @@
+---
+import { recruitment } from '../../lib/club/join';
+const R = recruitment();
+---
+<div class="grid g2" style="margin-top:20px"><div class="panel reveal"><h3>What we look for</h3>{R.requirements.map((r) => (<div style="display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)"><span style="color:var(--g2)">✔</span><span>{r}</span></div>))}</div>
+  <div class="panel reveal" style="--i:1"><h3>Positions we want</h3><div class="chips">{R.positions.map((x) => <span class="chip gold">{x}</span>)}</div><p class="muted small" style="margin-top:12px">Every position in our 3-5-2 has a role in the club tactic, so we recruit for the role, not just the label.</p></div></div>

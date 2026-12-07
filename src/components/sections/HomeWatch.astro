@@ -1,0 +1,5 @@
+---
+import { homeWatchMode } from '../../lib/club/home';
+const mode = homeWatchMode();
+---
+{mode && <section class="sec" id="home-watch" data-home-watch={mode} hidden><header><div><span class="ribbon">🔴 Live now</span></div><a class="btn ghost" href="watch.html">Open Watch</a></header><div data-watch-live data-compact></div></section>}

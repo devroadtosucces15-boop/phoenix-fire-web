@@ -1,0 +1,23 @@
+---
+import PlayerCard from '../cards/PlayerCard.astro';
+import TeamCrest from '../ui/TeamCrest.astro';
+import { clubStats as C } from '../../lib/data';
+import { runNow } from '../../lib/format/clubRuns';
+import { formFive, heroHeadline, heroStars, homeStars, homeWatchMode } from '../../lib/club/home';
+const form = formFive(), { scorer, rated } = homeStars(), [rn, rl] = runNow();
+const head = heroHeadline(), stars = heroStars(), homeWatch = homeWatchMode();
+---
+<section class="hero">
+  <div>
+   <div class="eyebrow reveal">{stars > 0 && <span class="pf-stars" aria-hidden="true">{'★'.repeat(stars)}</span>}{stars > 0 && ' '}EA SPORTS FC 27 · DIVISION {C.div || 1} · LEAGUE &amp; RUSH</div>
+   <h1 class="reveal" style="--i:1">{head.first}<br><em>{head.second}</em></h1>
+   <p class="lead reveal" style="--i:2">{C.name} is always looking for committed players who want to compete. Every card, every match and every number below is the club's own record.</p>
+   <div class="ticker reveal" style="--i:3" aria-label="Last five results, oldest first">{form.map((m) => (<a class={`fd ${m.res}`} href={`match-${m.id}.html`} title={`${m.opp} ${m.gf}-${m.ga}`}><TeamCrest crest={m.crest} name={m.opp} size={26} /><b>{m.res}</b></a>))}<span class="muted small" style="align-self:center;margin-left:6px">last {form.length} · {rn} {rl}</span></div>
+   <div class="chips reveal" style="--i:4"><a class="btn" href="join.html">Apply for a trial</a><a class="btn ghost" href="results.html">Results</a><a class="btn ghost" href="tactics.html">Our tactics</a>{homeWatch && <a class="btn live-btn" href="#home-watch" data-home-live hidden><span class="wt-dot" aria-hidden="true"></span> LIVE · Watch</a>}</div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="crestwrap tilt" data-tilt="8"><span class="halo"></span><img src="crest.png" alt=""></div>
+   <div class="cardwrap" style="position:absolute;left:-2%;bottom:2%;transform:rotate(-8deg)" data-par="-.04"><PlayerCard p={scorer} s={0.62} link={false} /></div>
+   <div class="cardwrap" style="position:absolute;right:-2%;top:2%;transform:rotate(7deg)" data-par=".05"><PlayerCard p={rated} s={0.62} link={false} dark /></div>
+  </div>
+ </section>

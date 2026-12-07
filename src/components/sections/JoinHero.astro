@@ -1,0 +1,7 @@
+---
+import { recruitment } from '../../lib/club/join';
+const R = recruitment();
+---
+<section class="hero" style="min-height:0;padding-bottom:10px"><div><div class="eyebrow reveal">Join the club</div><h1 class="reveal" style="--i:1;font-size:clamp(44px,7vw,84px)">Earn your <em>crest</em></h1><p class="lead reveal" style="--i:2">{R.headline}. We play League and Rush on {R.platform}.</p><div class="chips reveal" style="--i:3"><a class="btn gold" href={R.apply || '#'} target="_blank" rel="noopener">Apply on Discord</a><a class="btn ghost" href="#jform">Send the short form</a><a class="btn ghost" href="squad.html#squad" data-open-squad aria-expanded="false" aria-controls="squad">Meet the squad</a></div>
+  <p class="muted small reveal" style="--i:4;margin-top:12px">{R.open ? '🟢 Trials are open right now.' : '🔴 Trials are closed for now – you can still apply and we will keep your name.'}</p></div>
+  <div class="stage"><div class="crestwrap tilt" data-tilt="7"><span class="halo"></span><img src="crest.png" alt=""></div></div></section>

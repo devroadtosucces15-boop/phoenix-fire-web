@@ -1,0 +1,7 @@
+---
+import PlayerHero from '../cards/PlayerHero.astro';
+import type { Player } from '../../lib/data';
+interface Props { title: string; big: string | number; who: string; sub: string; icon: string; gold?: boolean; p?: Player | null; no?: number }
+const { title, big, who, sub, icon, gold = false, p = null, no = 0 } = Astro.props;
+---
+<div class={`panel reveal trophy rec${gold ? ' gold' : ''}`}><div class="rec-bg" aria-hidden="true">{p ? <div class="rec-art"><PlayerHero p={p} /></div> : <img class="rec-crest" src="crest.png" alt="">}</div><span class="rec-no">№{no}</span><div class="rec-ic">{icon}</div><div class="eyebrow" style="color:var(--g2)">{title}</div><div class="num gold-t rec-big">{big}</div><div class="osw rec-who">{who}</div><div class="muted small">{sub}</div></div>

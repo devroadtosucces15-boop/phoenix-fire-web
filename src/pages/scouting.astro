@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ScoutingMembers from '../components/sections/ScoutingMembers.astro';
+---
+<SiteLayout title="Scouting" group="club" page="scouting.html">
+<div class="wrap"><section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">Recruitment · members only</div><h2>Scouting</h2></div></header>
+  <div data-for="guest" class="panel" style="text-align:center;padding:50px"><div style="font-size:44px">🔒</div><h3 style="font-size:28px">Members only</h3><p class="muted">Scouting is where members recommend players to the managers. Enter the Hub to unlock it.</p><a class="btn gold" data-hub href="hub.html" style="margin-top:12px">🔑 Enter the Hub</a></div>
+  <ScoutingMembers /></section></div>
+</SiteLayout>

@@ -1,0 +1,6 @@
+---
+import type { VideoTileData } from '../../lib/club/watch';
+interface Props { t: VideoTileData }
+const { t } = Astro.props;
+---
+<button type="button" class={`wtp ${t.kind === 'short' ? 'v' : ''}`} data-p={t.p} data-kind={t.kind} data-id={t.id} data-secs={t.secs} data-title={t.title} aria-label={`Play: ${t.title}`}>{t.thumb ? <img src={t.thumb} alt="" loading="lazy" decoding="async"> : null}<span class="wtp-k">{t.label}</span><span class="wtp-go" aria-hidden="true">▶</span><span class="wtp-t">{t.title}</span></button>

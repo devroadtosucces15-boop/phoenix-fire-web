@@ -1,0 +1,7 @@
+---
+import { latestUpdates, shapeSummary, updateTitle, updateDate } from '../../lib/club/home';
+const sh = shapeSummary(), ups = latestUpdates(3);
+---
+<section class="sec"><header><div><span class="ribbon">How we play</span></div><a class="btn ghost" href="tactics.html">Tactics table</a></header>
+  <div class="grid g2"><div class="panel reveal"><h3>The shape</h3><p class="muted">In {sh.top} of {sh.total} full 11-player league games we lined up <b class="gold-t">{sh.name}</b>: three at the back, wingers dropping into a back five, a front four in attack.</p><div class="chips" style="margin-top:12px"><a class="chip" href="tactics.html">🏆 League · 11v11</a><a class="chip" href="tactics.html#rush">⚡ Rush · 5v5</a></div></div>
+  <div class="panel reveal" style="--i:1"><h3>Game updates</h3>{ups.map((u) => (<a href="updates.html" style="display:block;padding:8px 0;border-top:1px solid var(--line)"><b style="font-size:14px">{updateTitle(u)}</b><div class="muted tiny">{updateDate(u, { day: 'numeric', month: 'short' })}</div></a>))}</div></div></section>

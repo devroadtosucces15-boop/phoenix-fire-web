@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import NewsUpdates from '../components/sections/NewsUpdates.astro';
+---
+<SiteLayout title="News" group="club" page="news.html">
+  <Fragment slot="head"><script is:inline src="docs-md.js" defer></script><script is:inline src="news.js" defer></script></Fragment>
+<div class="wrap"><section class="hero" style="min-height:0;padding-bottom:10px"><div><div class="eyebrow reveal">Club news</div><h1 class="reveal" style="--i:1;font-size:clamp(44px,7vw,84px)">Feed &amp; <em>docs</em></h1><p class="lead reveal" style="--i:2">Posts the squad has chosen to share with everyone, the game updates that matter to us, and where the club's rules live.</p></div></section>
+  <section class="sec"><header><div><span class="ribbon">From the club feed</span></div><p>Only posts a member marked public appear here. Sign in to see the whole feed, react and comment.</p></header><div data-news-feed><div class="panel muted">Loading the feed…</div></div></section>
+  <section class="sec"><header><div><span class="ribbon">Club docs</span></div><p>Rules, requirements and how we play stay inside the squad. Everything meant for outsiders is on these pages.</p></header>
+   <div class="grid g3" data-stagger><a class="panel nw-doc" href="join.html"><span class="em" aria-hidden="true">📋</span><b>Requirements to join</b><span class="muted small">What we look for, the positions we want and how to apply.</span></a><a class="panel nw-doc" href="updates.html"><span class="em" aria-hidden="true">📰</span><b>Game updates</b><span class="muted small">EA patch notes read for what changes our play.</span></a><a class="panel nw-doc" href="hub-handbook.html"><span class="em" aria-hidden="true">📜</span><b>Squad handbook</b><span class="muted small">Club rules, play style and announcements. Members only.</span></a></div>
+   <div data-news-docs hidden></div></section>
+  <NewsUpdates /></div>
+</SiteLayout>

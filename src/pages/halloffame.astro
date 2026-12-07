@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HallRecords from '../components/sections/HallRecords.astro';
+import LegendCard from '../components/sections/LegendCard.astro';
+import TrophyCabinet from '../components/widgets/TrophyCabinet.astro';
+import AwardMedals from '../components/widgets/AwardMedals.astro';
+import PlayerPoster from '../components/widgets/PlayerPoster.astro';
+import RankTiers from '../components/widgets/RankTiers.astro';
+---
+<SiteLayout title="Hall of Fame" group="club" page="halloffame.html">
+<div class="wrap"><HallRecords />
+  <section class="sec"><header><div><span class="ribbon">Trophy cabinet</span></div></header><div class="panel reveal"><TrophyCabinet /></div></section>
+  <section class="sec"><header><div><span class="ribbon">Season awards</span></div><p>Today's leader in each category. Managers confirm the monthly winners in the Hub.</p></header><div class="panel reveal"><AwardMedals /></div></section>
+  <LegendCard />
+  <section class="sec"><header><div><span class="ribbon">Player of the month</span></div><p>The top performer right now. Once managers publish the official winner, this poster switches to them.</p></header><div style="max-width:420px"><PlayerPoster /></div></section>
+  <section class="sec"><header><div><span class="ribbon">Rank tiers</span></div><p>Every player earns a tier from their season stats – rating, goals and assists, wins, passing and tackling.</p></header><div class="panel reveal"><RankTiers /></div></section></div>
+</SiteLayout>

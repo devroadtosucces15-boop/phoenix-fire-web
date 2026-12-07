@@ -1,4 +1,29 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
+import LiveStrip from '../components/sections/LiveStrip.astro';
+import HomeWatch from '../components/sections/HomeWatch.astro';
+import ClubAtAGlance from '../components/sections/ClubAtAGlance.astro';
+import HomeInsights from '../components/sections/HomeInsights.astro';
+import MatchReelSection from '../components/sections/MatchReelSection.astro';
+import TopPerformers from '../components/sections/TopPerformers.astro';
+import MeetTheSquad from '../components/sections/MeetTheSquad.astro';
+import HomeTrophies from '../components/sections/HomeTrophies.astro';
+import HowWePlay from '../components/sections/HowWePlay.astro';
+import RecruitBanner from '../components/sections/RecruitBanner.astro';
 ---
-<SiteLayout title="Home" group="club" page="index.html"><p>placeholder</p></SiteLayout>
+<SiteLayout title="Home" group="club" page="index.html">
+<div class="wrap">
+ <HomeHero />
+ <LiveStrip />
+ <HomeWatch />
+ <ClubAtAGlance />
+ <HomeInsights />
+ <MatchReelSection />
+ <TopPerformers />
+ <MeetTheSquad />
+ <HomeTrophies />
+ <HowWePlay />
+ <RecruitBanner />
+</div>
+</SiteLayout>

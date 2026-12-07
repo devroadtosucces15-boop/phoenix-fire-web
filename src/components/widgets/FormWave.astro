@@ -1,0 +1,15 @@
+---
+// Recent form: wave chart data, W/D/L summary and the last five results (behaviour in widgets.js, data-w="form").
+import TeamCrest from '../ui/TeamCrest.astro';
+import MatchTagChips from '../ui/MatchTagChips.astro';
+import { recent, fmtDate } from '../../lib/data';
+import type { Match } from '../../lib/data';
+interface Props { ms?: Match[] }
+const ms = Astro.props.ms ?? recent;
+const c = (r: string) => ms.filter((m) => m.res === r).length;
+const gf = ms.reduce((a, m) => a + m.gf, 0), ga = ms.reduce((a, m) => a + m.ga, 0);
+const pts = ms.reduce((a, m) => a + (m.res === 'W' ? 3 : m.res === 'D' ? 1 : 0), 0);
+const data = ms.map((m) => ({ opp: m.opp, gf: m.gf, ga: m.ga, res: m.res, d: fmtDate(m.t), id: m.id, c: m.crest || '' })).reverse();
+---
+{ms.length >= 2 && (<div class="wx"><div data-w="form" data-j={JSON.stringify(data)}><div class="formrow"></div><svg class="wave" viewBox="0 0 600 120" preserveAspectRatio="none"></svg><div class="fcap"><span>older</span><i>goal difference per game · above the line is a win</i><span>latest</span></div></div>
+<div class="fsum"><span><b>{c('W')}</b>W</span><span><b>{c('D')}</b>D</span><span><b>{c('L')}</b>L</span><span><b>{gf}–{ga}</b>goals</span><span><b>{Math.round(pts / Math.max(1, ms.length * 3) * 100)}%</b>of points</span></div><ul class="fres">{ms.slice(0, 5).map((m) => (<li><a href={`match-${m.id}.html`}><i class={m.res}>{m.res}</i><span><TeamCrest crest={m.crest} name={m.opp} size={22} /> {m.opp} <MatchTagChips m={m} max={2} /></span><em>{fmtDate(m.t)}</em><b>{m.gf}–{m.ga}</b></a></li>))}</ul></div>)}

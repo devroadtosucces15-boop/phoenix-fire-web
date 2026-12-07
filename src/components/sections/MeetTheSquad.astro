@@ -1,0 +1,5 @@
+---
+import Coverflow from '../widgets/Coverflow.astro';
+import { players } from '../../lib/data';
+---
+<section class="sec"><header><div><span class="ribbon">Meet the squad</span></div><a class="btn ghost" href="squad.html">All {players.length}</a></header><Coverflow /><p class="hint">Swipe or drag sideways</p></section>

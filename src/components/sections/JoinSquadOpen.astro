@@ -1,0 +1,6 @@
+---
+import PlayerCard from '../cards/PlayerCard.astro';
+import { players } from '../../lib/data';
+import { lineLabel } from '../../lib/format/player';
+---
+<section class="sec" id="squad" data-squad-open hidden><header><div><span class="ribbon">Meet the squad</span></div><p>{players.length} players on the roster right now. Cards only, straight from EA's public club data.</p></header><div class="cards jn-squad">{players.map((p) => (<div class="cardwrap"><PlayerCard p={p} /><div class="meta">{p.arch || lineLabel(p)} · {p.gp} games</div></div>))}</div><div class="chips" style="margin-top:18px"><a class="btn gold" href="#jform" data-open-form>Send the short form</a><button class="btn ghost" type="button" data-close-squad>Hide the squad</button></div></section>

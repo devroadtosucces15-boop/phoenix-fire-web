@@ -1,0 +1,5 @@
+---
+import { cfg } from '../../lib/data';
+---
+<section class="sec"><div class="panel reveal" style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:linear-gradient(120deg,#1b1210,#140f0f 60%,#1a1608);border-color:rgba(200,53,44,.4)">
+  <img src="crest.png" alt="" width="86" style="width:86px"><div><h3 style="font-size:28px;margin-bottom:4px">{cfg.recruitment?.headline ?? 'Trials are by application only'}</h3><p class="muted">{(cfg.recruitment?.requirements ?? []).join(' · ')}</p></div><a class="btn gold" href="join.html">Apply for a trial</a></div></section>

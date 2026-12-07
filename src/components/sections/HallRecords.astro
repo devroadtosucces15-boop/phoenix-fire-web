@@ -1,0 +1,9 @@
+---
+import HallRecord from './HallRecord.astro';
+import { clubStats as C, matches, records as r, fmtDate } from '../../lib/data';
+import { bestRun, runNow } from '../../lib/format/clubRuns';
+const [rn, rl] = runNow();
+---
+<section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">Honours and records</div><h2>Hall of <span class="gold-t">Fame</span></h2></div></header>
+  <div class="grid g3" data-stagger><HallRecord title="All-time scorer" big={r.careerScorer.cgoals} who={r.careerScorer.n} sub={`${r.careerScorer.cgp} career games`} icon="👑" gold p={r.careerScorer} no={1} /><HallRecord title="All-time assists" big={r.careerAssist.cassists} who={r.careerAssist.n} sub={`${r.careerAssist.cgp} career games`} icon="🅰️" p={r.careerAssist} no={2} /><HallRecord title="Most MOTM" big={r.careerMom.cmom} who={r.careerMom.n} sub="career man of the match" icon="🏅" p={r.careerMom} no={3} />
+  <HallRecord title="Biggest win" big={`${r.biggestWin.gf}–${r.biggestWin.ga}`} who={r.biggestWin.opp} sub={fmtDate(r.biggestWin.t, { day: 'numeric', month: 'long' })} icon="🔥" no={4} /><HallRecord title="Best win run" big={bestRun()} who={`in the last ${matches.length} games`} sub={`now ${rn} ${rl}`} icon="🏆" gold no={5} /><HallRecord title="Promotions" big={C.promotions} who="to Division 1" sub={`now ${C.pts} points`} icon="⬆️" no={6} /></div></section>

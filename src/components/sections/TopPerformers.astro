@@ -1,0 +1,11 @@
+---
+import PlayerCard from '../cards/PlayerCard.astro';
+import { homeStars } from '../../lib/club/home';
+const { scorer: sc, rated: rt, assister: as } = homeStars();
+---
+<section class="sec"><header><div><span class="ribbon">Top performers</span></div><a class="btn ghost" href="leaders.html">All leaders</a></header>
+  <div class="cards c" data-stagger>
+   <div class="cardwrap"><PlayerCard p={sc} s={1} /><div class="meta">⚽ Top scorer · {sc.goals} goals</div></div>
+   <div class="cardwrap"><PlayerCard p={as} s={1} dark /><div class="meta">🅰️ Most assists · {as.assists}</div></div>
+   <div class="cardwrap"><PlayerCard p={rt} s={1} /><div class="meta">⭐ Best rating · {rt.rating.toFixed(1)} over {rt.gp} games</div></div>
+  </div></section>

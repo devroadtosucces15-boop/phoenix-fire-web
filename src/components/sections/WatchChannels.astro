@@ -1,0 +1,6 @@
+---
+import { cfg } from '../../lib/data';
+import { watchChannels } from '../../lib/club/watch';
+const ch = watchChannels();
+---
+<section class="sec"><header><div><span class="ribbon">Our channels</span></div></header><div class="wt-ch" data-stagger>{ch.length ? ch.map((c) => (<a href={c.href} target="_blank" rel="noopener" style={`--c:${c.color}`}><span class="em">{c.emoji}</span><span><b>{c.label}</b><small class="muted">{c.blurb}</small></span></a>)) : <p class="muted">Our stream and video channels are being lit. {cfg.brand?.motto ?? 'Rise. Burn. Repeat.'}</p>}</div></section>
