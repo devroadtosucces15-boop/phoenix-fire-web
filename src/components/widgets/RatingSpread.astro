@@ -1,0 +1,11 @@
+---
+// Every match rating as a dot on a 5-10 track, the average as a tick.
+import { players, matches } from '../../lib/data';
+import { slug } from '../../lib/format/html';
+interface Props { n?: number }
+const { n = 10 } = Astro.props;
+const rows = players.filter((p) => p.gp >= 5).map((p) => ({ p, r: matches.flatMap((m) => m.lines.filter((l) => l.n === p.n && l.rating).map((l) => l.rating)) })).filter((x) => x.r.length >= 4).sort((a, b) => b.p.rating - a.p.rating).slice(0, n);
+const x = (v: number) => Math.max(0, Math.min(100, (v - 5) / 5 * 100));
+const items = rows.map(({ p, r }) => { const avg = r.reduce((a, b) => a + b, 0) / r.length, lo = Math.min(...r), hi = Math.max(...r); return { p, len: r.length, avg, lo, hi }; });
+---
+<div class="wx"><div class="spread"><div class="sax"><span></span><div class="ax"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div><span></span></div>{items.map(({ p, len, avg, lo, hi }) => <a class="srow" href={`player-${slug(p.k)}.html`}><span class="sn">{p.n}<small>{len} rated games · {lo}–{hi}</small></span><span class="strack"><i class={`sfill ${avg >= 8 ? 'hi' : avg >= 7 ? 'mid' : 'lo'}`} style={`width:${x(avg)}%`}></i><i class="band" style={`left:${x(lo)}%;width:${Math.max(1, x(hi) - x(lo))}%`}></i><em style={`left:${x(avg)}%`}>{avg.toFixed(1)}</em></span></a>)}</div><p class="wnote">The bar is the average rating · the white bracket runs from the worst to the best game</p></div>

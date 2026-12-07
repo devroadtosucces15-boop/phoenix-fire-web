@@ -1,0 +1,7 @@
+---
+// The searchable player table (filtered and compared by compare.js).
+import PlayerChip from '../cards/PlayerChip.astro';
+import { players } from '../../lib/data';
+import { slug } from '../../lib/format/html';
+---
+<div class="panel flat" style="padding:6px 14px;overflow-x:auto"><table class="tb" id="dir"><caption class="sr">Player directory</caption><thead><tr><th scope="col"></th><th scope="col">Player</th><th scope="col">Pos</th><th scope="col">OVR</th><th scope="col">GP</th><th scope="col">G</th><th scope="col">A</th><th scope="col">Rtg</th><th scope="col">MOTM</th><th scope="col"></th></tr></thead><tbody>{players.map((p) => <tr data-n={p.n.toLowerCase()} data-l={p.line}><td style="width:58px"><PlayerChip p={p} s={0.7} /></td><td><a href={`player-${slug(p.k)}.html`}><b>{p.n}</b></a><div class="muted tiny">{p.arch}</div></td><td>{p.line}</td><td class="num">{p.ovr ?? '—'}</td><td class="num">{p.gp}</td><td class="num">{p.goals}</td><td class="num">{p.assists}</td><td class="num">{p.rating ? p.rating.toFixed(1) : '—'}</td><td class="num">{p.mom}</td><td><button class="cmpbtn" data-k={p.k} aria-label={`Compare ${p.n}`} aria-pressed="false">+</button></td></tr>)}</tbody></table></div>

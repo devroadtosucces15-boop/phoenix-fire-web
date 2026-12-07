@@ -1,0 +1,31 @@
+---
+// KPI deck: every club number in the form that suits it (ladder, record bar, mosaic, balance, dials, equaliser).
+import Dial from './Dial.astro';
+import { clubStats as C, matches, fmtDate } from '../../lib/data';
+import { runNow } from '../../lib/format/clubRuns';
+import { pointsTrend, sparkPath, arc } from '../../lib/stats/series';
+const gp = Math.max(1, C.gp), wr = Math.round(C.w / gp * 100), gdv = C.gf - C.ga, ppg = (3 * C.w + C.d) / gp, [rn, rl] = runNow(), tr = pointsTrend(), sp = sparkPath(tr);
+const old = matches.slice().reverse(), last10 = matches.slice(0, 10).reverse(), sh = matches.filter((m) => m.ga === 0).length;
+const div = Math.max(1, Math.min(10, C.div || 1));
+const ladder = Array.from({ length: 10 }, (_, i) => { const d = 10 - i; return { d, cls: `${d >= div ? 'on' : ''}${d === div ? ' cur' : ''}` }; });
+const tot = C.w + C.d + C.l || 1, pc = (v: number) => (v / tot * 100).toFixed(2);
+const forPct = (C.gf / Math.max(1, C.gf + C.ga) * 100).toFixed(1);
+const updated = fmtDate(Math.floor(Date.parse(C.fetched ?? '') / 1000));
+const promo = C.promotions ?? 0;
+---
+<div class="wx"><div class="kpi">
+<div class="kc k-rate"><u>💎 Skill rating</u><b class="cnt" data-n={String(C.sr)}>0</b><div class="ladder" aria-label={`Division ${div} of 10`}>{ladder.map((l) => <i class={l.cls} title={`Division ${l.d}`}></i>)}<span>Division {div}</span></div><small>{promo} promotion{C.promotions === 1 ? '' : 's'} · {C.pts ?? 0} pts</small><svg class="sp" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d={sp.line} class="spark"/><circle cx={sp.end[0].toFixed(1)} cy={sp.end[1].toFixed(1)} r="1.6" class="sdot"/></svg><i class="cap">League points · last {tr.length} games</i></div>
+<div class="kc k-rec"><div class="kh"><u>🎮 Season record</u><span><b class="cnt" data-n={String(C.gp)}>0</b> played</span></div>
+<div class="rbar" role="img" aria-label={`${C.w} wins, ${C.d} draws, ${C.l} losses`}><i class="w" style={`flex:${C.w}`}><b>{C.w}</b></i><i class="d" style={`flex:${Math.max(C.d, .001)}`}><b>{C.d}</b></i><i class="l" style={`flex:${Math.max(C.l, .001)}`}><b>{C.l}</b></i></div>
+<div class="rleg"><span class="w">🏆 {C.w} wins · {pc(C.w)}%</span><span class="d">🤝 {C.d} draws</span><span class="l">💔 {C.l} losses</span></div>
+<div class="mosaic" role="group" aria-label={`Result of each of the last ${old.length} games, oldest first`}>{old.map((m, i) => <a href={`match-${m.id}.html`} class={`${m.res}${m.ga === 0 ? ' cs' : ''}`} style={`--i:${i}`} title={`${m.opp} ${m.gf}–${m.ga}`}></a>)}</div>
+<i class="cap">Every game as a tile, oldest to newest · a dot marks a clean sheet</i></div>
+<div class="kc k-bal"><div class="kh"><u>⚽ Goals for and against</u><span class="gdv">{gdv >= 0 ? '+' : ''}{gdv}</span></div>
+<div class="tug" role="img" aria-label={`${C.gf} scored, ${C.ga} conceded`}><i class="f" style={`width:${forPct}%`}><b class="cnt" data-n={String(C.gf)}>0</b></i><i class="a" style={`width:${(100 - Number(forPct)).toFixed(1)}%`}><b class="cnt" data-n={String(C.ga)}>0</b></i></div>
+<div class="rleg"><span class="w">scored · {(C.gf / gp).toFixed(1)} a game</span><span class="l">conceded · {(C.ga / gp).toFixed(1)} a game</span></div></div>
+<div class="kc dial k-win"><div class="dring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="31" class="bg"/><circle cx="40" cy="40" r="31" class="fg" style={`${arc(C.w, tot, 31)};stroke:#2ecb78`}/></svg><div class="dv"><b>{wr}%</b></div></div><u class="dl">📈 Win rate</u><small>{C.w} of {C.gp} games won</small></div>
+<Dial v={+(C.gf / gp).toFixed(1)} max={5} label="Goals / game" sub={`of ${C.gf} scored`} col="#efcf7a" emo="⚽" />
+<Dial v={+(C.ga / gp).toFixed(1)} max={5} label="Conceded / game" sub={`${sh} clean sheets in last ${matches.length}`} col="#6ac7ff" emo="🧤" />
+<Dial v={+ppg.toFixed(2)} max={3} label="Points / game" sub="of a possible 3" col="#c8352c" emo="🔥" dp={2} />
+<div class="kc k-run"><div class="kh"><u>🔥 Current run</u><span><b class="cnt" data-n={String(typeof rn === 'number' ? rn : 0)}>0</b> {rl}</span></div><div class="eq" role="img" aria-label="Points from each of the last 10 games">{last10.map((m, i) => <i class={m.res} style={`--h:${m.res === 'W' ? 100 : m.res === 'D' ? 45 : 16}%;--i:${i}`} title={`${m.opp} ${m.gf}–${m.ga}`}></i>)}</div><small>Last 10 games · tall bar = win</small></div>
+</div><p class="wnote">Live from EA's club data · updated {updated} · {C.gp} league games</p></div>

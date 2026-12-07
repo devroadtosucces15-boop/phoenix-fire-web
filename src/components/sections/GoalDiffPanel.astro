@@ -1,0 +1,9 @@
+---
+// Goal difference of each of the last 10 games, as bars.
+import TeamCrest from '../ui/TeamCrest.astro';
+import { recent } from '../../lib/data';
+const gd = recent.slice(0, 10).reverse();
+const mx = Math.max(1, ...gd.map((x) => Math.abs(x.gf - x.ga)));
+const bars = gd.map((m, i) => { const g = m.gf - m.ga; return { m, g, i, cls: g > 0 ? 'up' : g < 0 ? 'dn' : 'eq', h: Math.max(8, (Math.abs(g) / mx) * 84) }; });
+---
+<div class="panel reveal" style="--i:1"><h3>Goal difference · last {gd.length}</h3><div class="gdc" role="group" aria-label={`Goal difference of each of the last ${gd.length} games`}>{bars.map(({ m, g, i, cls, h }) => <a class={`gdb ${cls}`} href={`match-${m.id}.html`} style={`--h:${h}px;--i:${i}`} title={`${m.opp} ${m.gf}-${m.ga}`}><span class="gx"><TeamCrest crest={m.crest} name={m.opp} size={22} /></span><b class="gt">{g > 0 ? '+' : ''}{g}</b><i class="gc"></i></a>)}</div></div>

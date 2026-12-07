@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Kpi from '../components/widgets/Kpi.astro';
+import Digits from '../components/widgets/Digits.astro';
+import Towers from '../components/widgets/Towers.astro';
+import Radar from '../components/widgets/Radar.astro';
+import RatingSpread from '../components/widgets/RatingSpread.astro';
+import Race from '../components/widgets/Race.astro';
+import GoalDiffPanel from '../components/sections/GoalDiffPanel.astro';
+import AttackDefencePanel from '../components/sections/AttackDefencePanel.astro';
+import MiniLeaders from '../components/sections/MiniLeaders.astro';
+import { clubStats as C, leaders } from '../lib/data';
+---
+<SiteLayout group="stats" page="stats.html" title="Club stats">
+  <div class="wrap"><section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">Division {C.div || 1} · skill rating {C.sr}</div><h2>Club stats</h2></div></header>
+  <Kpi /><div class="insgrid ins1" data-insight-sec hidden><div data-insight="club.records" hidden></div></div></section>
+  <div class="grid g2" style="margin-top:20px"><GoalDiffPanel /><AttackDefencePanel /></div>
+  <section class="sec"><header><div><span class="ribbon">Scoreboard</span></div></header><div class="panel reveal"><Digits /></div></section>
+  <section class="sec"><header><div><span class="ribbon">Goal towers</span></div><p>Top scorers as towers on a turning stage. Tap a tower for the profile.</p></header><div class="grid g2"><div class="panel reveal"><Towers arr={leaders.goals} field="goals" /></div><div class="panel reveal" style="--i:1"><h3>Top three compared</h3><p class="muted small">Goals, assists, rating, passing, tackling and wins, each against the best in the club.</p><Radar /></div></div></section>
+  <section class="sec"><header><div><span class="ribbon">Rating spread</span></div><p>How steady each player is, not just their average.</p></header><div class="panel reveal"><RatingSpread /></div></section>
+  <section class="sec"><header><div><span class="ribbon">Leaderboard race</span></div></header><div class="panel reveal"><Race /></div></section>
+  <div class="grid g3" style="margin-top:20px"><MiniLeaders title="Top scorers" arr={leaders.goals} field="goals" href="goals" /><MiniLeaders title="Most assists" arr={leaders.assists} field="assists" href="assists" /><MiniLeaders title="Best rated" arr={leaders.rating} field="rating" href="rating" /></div></div>
+</SiteLayout>

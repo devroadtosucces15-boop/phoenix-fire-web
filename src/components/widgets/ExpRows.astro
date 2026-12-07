@@ -1,0 +1,8 @@
+---
+// Expandable player rows: tap a row to open the season in place.
+import { slug } from '../../lib/format/html';
+import type { Player } from '../../lib/data';
+interface Props { arr: Player[] }
+const { arr } = Astro.props;
+---
+<div class="wx"><div class="tbl xp">{arr.map((x) => <div class="xr"><button class="tr" type="button"><span class="nm"><b>{x.n}</b><em>{`${x.arch} · ${x.line}`}</em></span><b class="v">{x.ovr ?? '—'}</b><i class="chev">⌄</i></button><div class="xd"><div><u>Goals</u><b>{x.goals}</b></div><div><u>Assists</u><b>{x.assists}</b></div><div><u>Rating</u><b>{x.rating.toFixed(1)}</b></div><div><u>MOTM</u><b>{x.mom}</b></div><div><u>Win %</u><b>{x.win}</b></div><a class="chip gold" href={`player-${slug(x.k)}.html`} style="grid-column:1/-1;justify-self:center">Open profile →</a></div></div>)}</div></div>

@@ -1,0 +1,12 @@
+---
+// Top six as towers on a turning stage, plus a numbered list.
+import PlayerChip from '../cards/PlayerChip.astro';
+import { slug } from '../../lib/format/html';
+import { showStat } from '../../lib/stats/series';
+import type { Player } from '../../lib/data';
+interface Props { arr: Player[]; field: string; unit?: string }
+const { arr, field, unit = '' } = Astro.props;
+const rows = arr.slice(0, 6), mx = Math.max(1, (rows[0] as Record<string, any>)?.[field] ?? 1);
+const val = (p: Player) => (p as Record<string, any>)[field];
+---
+<div class="wx"><div class="stage3"><div class="towers">{rows.map((p, i) => <a class="tw" href={`player-${slug(p.k)}.html`} style={`--h:${Math.max(18, (val(p) / mx) * 130)}px;--i:${i}`}><span class="top"><PlayerChip p={p} s={0.62} /><b>{showStat(val(p))}{unit}</b>{p.n.length > 9 ? p.n.slice(0, 8) + '…' : p.n}</span><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i></a>)}</div></div><ol class="twlist">{rows.map((p, i) => <li><span>{i + 1}</span><a href={`player-${slug(p.k)}.html`}>{p.n}</a><em>{p.gp ? (val(p) / p.gp).toFixed(2) + ' per game · ' + p.gp + ' games' : ''}</em><b>{showStat(val(p))}{unit}</b></li>)}</ol></div>

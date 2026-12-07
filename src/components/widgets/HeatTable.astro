@@ -1,0 +1,10 @@
+---
+// Every stat at once, cells tinted by strength.
+import { slug } from '../../lib/format/html';
+import { maxOf, heat } from '../../lib/stats/series';
+import type { Player } from '../../lib/data';
+interface Props { arr: Player[] }
+const { arr } = Astro.props;
+const mGp = maxOf(arr, (x) => x.gp), mG = maxOf(arr, (x) => x.goals), mA = maxOf(arr, (x) => x.assists), mM = maxOf(arr, (x) => x.mom);
+---
+<div class="wx"><div class="hscroll"><table class="heat"><caption class="sr">Player stats grid</caption><thead><tr><th scope="col">Player</th><th scope="col">GP</th><th scope="col">Goals</th><th scope="col">Assists</th><th scope="col">Rating</th><th scope="col">MOTM</th><th scope="col">Pass %</th><th scope="col">Win %</th></tr></thead><tbody>{arr.map((p) => <tr><th><a href={`player-${slug(p.k)}.html`}>{p.n}</a></th><td style={heat(p.gp, mGp)}>{p.gp}</td><td style={heat(p.goals, mG)}>{p.goals}</td><td style={heat(p.assists, mA)}>{p.assists}</td><td style={heat(p.rating, 10)}>{p.rating.toFixed(1)}</td><td style={heat(p.mom, mM)}>{p.mom}</td><td style={heat(p.pass, 100)}>{p.pass}</td><td style={heat(p.win, 100)}>{p.win}</td></tr>)}</tbody></table></div></div>

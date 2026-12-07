@@ -1,0 +1,7 @@
+---
+// Leaderboard race: tabs plus a JSON-fed chart (drawn by widgets.js, data-w="race").
+import { leaders } from '../../lib/data';
+const data: Record<string, any[]> = { goals: leaders.goals, assists: leaders.assists, rating: leaders.rating, mom: leaders.mom };
+const R = Object.fromEntries(Object.entries(data).map(([k, a]) => [k, a.slice(0, 6).map((p) => ({ n: p.n, v: k === 'rating' ? +p.rating.toFixed(1) : p[k], s: k === 'rating' ? `${p.gp} games` : p.gp ? `${(p[k] / p.gp).toFixed(2)}/game` : '' }))]));
+---
+<div class="wx"><div class="chips" data-w="racetabs"><button class="chip on" data-k="goals">Goals</button><button class="chip" data-k="assists">Assists</button><button class="chip" data-k="rating">Rating</button><button class="chip" data-k="mom">MOTM</button></div><div class="race" data-w="race" data-j={JSON.stringify(R)}></div></div>

@@ -1,0 +1,11 @@
+---
+// Ranked glass table: rank, name, bar, value and rating pill.
+import { slug } from '../../lib/format/html';
+import { maxOf } from '../../lib/stats/series';
+import type { Player } from '../../lib/data';
+interface Props { arr: Player[]; field: string; oneDecimal?: boolean }
+const { arr, field, oneDecimal = false } = Astro.props;
+const val = (p: Player): number => (p as Record<string, any>)[field];
+const m = maxOf(arr, val);
+---
+<div class="wx"><div class="tbl glass">{arr.map((p, i) => <a class="tr" href={`player-${slug(p.k)}.html`} style={`--i:${i}`}><span class={`rk r${i + 1}`}>{i + 1}</span><span class="nm"><b>{p.n}</b><em>{`${p.arch} · ${p.line}`}</em></span><span class="bar"><i style={`--w:${(val(p) / m * 100).toFixed(0)}%`}></i></span><b class="v">{oneDecimal ? val(p).toFixed(1) : val(p)}</b><span class="pill2">{p.rating ? p.rating.toFixed(1) : '—'}</span></a>)}</div></div>
