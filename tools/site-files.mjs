@@ -6,6 +6,8 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, 
 import { cfg, players, game, intel, matches } from '../src/lib/data/index.ts';
 import { applyTheme } from '../src/lib/theme/applyTheme.ts';
 import { HASH_TABLE } from '../src/lib/site/linkmap.ts';
+import { pageMeta } from '../src/lib/seo/pageMeta.ts';
+import firstVisit from '../src/scripts/inline/firstVisit.ts';
 import * as SM from '../src/lib/staff/staffmanifest.ts';
 import * as SWAP from './lib/swap.mjs';
 import { emitLegacyStubs } from './lib/redirects.mjs';
@@ -32,6 +34,14 @@ export function emitSiteFiles({ out, withPages = false }) {
   // 1. shared styles and scripts (themed), the demo pages
   copyThemed(path.join(root, 'src/styles/legacy'), out); copyThemed(path.join(root, 'src/scripts/legacy'), out); copyThemed(path.join(root, 'src/legacy/html'), out);
   for (const f of ['tokens', 'base', 'utilities']) fs.copyFileSync(path.join(root, `src/styles/${f}.css`), path.join(out, `${f}.css`)); // the project's own design tokens, base and utilities
+  // the demo pages are not Astro pages: give them the same head and tail parts the layout writes (first-visit script, theme css and scripts, robots / social tags)
+  for (const f of fs.readdirSync(path.join(root, 'src/legacy/html'))) {
+    const p = path.join(out, f); let h = fs.readFileSync(p, 'utf8'); const m = pageMeta(f, (h.match(/<title>([^<]*)<\/title>/) || [, cfg.siteTitle])[1].trim());
+    const tags = [m.robots && `<meta name="robots" content="${m.robots}">`, m.description && `<meta name="description" content="${m.description}">`, m.canonical && `<link rel="canonical" href="${m.canonical}">`, ...Object.entries(m.og).map(([k, v]) => `<meta property="og:${k}" content="${v}">`), ...Object.entries(m.twitter).map(([k, v]) => `<meta name="twitter:${k}" content="${v}">`)].filter(Boolean).join('');
+    if (!m.robots) h = h.replace(/<meta name="robots" content="[^"]*">/g, ''); // launched: public pages are indexable
+    h = h.replace('<head>', `<head><script>${firstVisit.default ?? firstVisit}</script>`).replace('</head>', `<link rel="stylesheet" href="${THEME}.css">${tags}</head>`).replace('</body>', '<script src="phoenix3d.js" defer></script><script src="phoenix-fx.js" defer></script></body>');
+    fs.writeFileSync(p, h);
+  }
   // 2. theme layer: phoenix.css gets the brand tokens from the site config; theme scripts are already in the club's own colours
   const b = cfg.brand || {};
   const tokens = [['plate-top', b.plate?.top], ['plate-bottom', b.plate?.bottom], ['pal-top', b.palette?.top], ['pal-bottom', b.palette?.bottom], ['pal-veil', b.palette?.veil]];
