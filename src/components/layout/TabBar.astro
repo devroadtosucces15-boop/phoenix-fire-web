@@ -1,0 +1,7 @@
+---
+import { MAP, TABEMO } from '../../lib/site/nav';
+import Icon from '../ui/Icon.astro';
+interface Props { group: string; page: string }
+const { group, page } = Astro.props;
+---
+<nav class="tabbar" aria-label="Sections">{MAP.map((g, i) => (<>{i === 2 && (<a class="key" data-hub href="hub.html" aria-label="Enter the Hub" aria-current={group === 'hub' ? 'page' : undefined}><i class="kring"></i><i class="kring k2"></i><Icon name="key" size={26} /></a>)}<a href={g.href} data-g={g.k} class={g.k === group ? 'on' : ''} aria-current={g.k === group ? (page === g.href ? 'page' : 'true') : undefined}><span class="em tbi">{TABEMO[g.k] || ''}</span>{g.l}</a></>))}</nav>

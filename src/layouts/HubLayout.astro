@@ -1,0 +1,10 @@
+---
+// Member-area shell: the same frame as the public site with the Hub section bar and noindex pages.
+import SiteLayout from './SiteLayout.astro';
+interface Props { title: string; page: string; bodyClass?: string; data?: Record<string, unknown> }
+const { title, page, bodyClass = '', data = {} } = Astro.props;
+---
+<SiteLayout title={title} group="hub" page={page} bodyClass={bodyClass} data={data}>
+  <slot name="head" slot="head" />
+  <slot />
+</SiteLayout>

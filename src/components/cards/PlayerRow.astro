@@ -1,0 +1,9 @@
+---
+import PlayerChip from './PlayerChip.astro';
+import { slug } from '../../lib/format/html';
+import { lineLabel } from '../../lib/format/player';
+import type { Player } from '../../lib/data';
+interface Props { p: Player; i: number; val: string | number; label: string }
+const { p, i, val, label } = Astro.props;
+---
+<a class="pc-row reveal" style={`--i:${i}`} href={`player-${slug(p.k)}.html`}><span class="rk">{i + 1}</span><PlayerChip p={p} s={0.8} /><span><b>{p.n}</b><br><span class="muted tiny">{lineLabel(p)} · {p.gp} games · {label}</span></span><span class="v">{val}</span></a>

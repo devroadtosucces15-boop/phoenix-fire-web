@@ -1,0 +1,5 @@
+---
+interface Props { topic: string; byPosition?: boolean }
+const { topic, byPosition = false } = Astro.props;
+---
+<div class="wrap"><section class="sec nxrel" data-related={topic} data-related-pos={byPosition ? '' : undefined} hidden></section></div>

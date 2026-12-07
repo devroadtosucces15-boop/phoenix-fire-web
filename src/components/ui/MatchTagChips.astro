@@ -1,0 +1,7 @@
+---
+import { matchTags } from '../../lib/format/player';
+import type { Match } from '../../lib/data';
+interface Props { m: Match; max?: number }
+const { m, max = 3 } = Astro.props;
+---
+{matchTags(m).slice(0, max).map(([e, l]) => <span class="mtag" title={l}>{e}</span>)}

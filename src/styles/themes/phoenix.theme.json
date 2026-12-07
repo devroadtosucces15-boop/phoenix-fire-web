@@ -1,0 +1,230 @@
+{
+ "name": "phoenix",
+ "note": "Colour and name remaps applied to the shared base palette at build time (was phoenix/recolor.sh and the names list in phoenix/build.mjs). Rules with assetsOnly are not applied to page HTML: page links come from the site config, so real invites stay.",
+ "colors": [
+  {
+   "from": "#c8352c",
+   "to": "#e8741a",
+   "ignoreCase": true
+  },
+  {
+   "from": "#e0493f",
+   "to": "#ff9a2e",
+   "ignoreCase": true
+  },
+  {
+   "from": "rgba(200,53,44",
+   "to": "rgba(232,116,26",
+   "ignoreCase": false
+  },
+  {
+   "from": "#f08f87",
+   "to": "#ffbf80",
+   "ignoreCase": true
+  },
+  {
+   "from": "#d23a2f",
+   "to": "#e8741a",
+   "ignoreCase": true
+  },
+  {
+   "from": "#7a2a24",
+   "to": "#7a3a12",
+   "ignoreCase": true
+  },
+  {
+   "from": "#3a1613",
+   "to": "#3a1c0a",
+   "ignoreCase": true
+  },
+  {
+   "from": "#080b11",
+   "to": "#0a0705",
+   "ignoreCase": true
+  },
+  {
+   "from": "#0b0f16",
+   "to": "#0c0805",
+   "ignoreCase": true
+  },
+  {
+   "from": "#0d1119",
+   "to": "#110c08",
+   "ignoreCase": true
+  },
+  {
+   "from": "#111722",
+   "to": "#17110b",
+   "ignoreCase": true
+  },
+  {
+   "from": "#171f2d",
+   "to": "#1f1710",
+   "ignoreCase": true
+  },
+  {
+   "from": "#1f2a3c",
+   "to": "#2a1f14",
+   "ignoreCase": true
+  },
+  {
+   "from": "#0a0e15",
+   "to": "#0d0906",
+   "ignoreCase": true
+  },
+  {
+   "from": "#06080c",
+   "to": "#060403",
+   "ignoreCase": true
+  },
+  {
+   "from": "#12161f",
+   "to": "#1a130c",
+   "ignoreCase": true
+  },
+  {
+   "from": "#0f1522",
+   "to": "#140e09",
+   "ignoreCase": true
+  },
+  {
+   "from": "rgba(8,11,17",
+   "to": "rgba(10,7,5",
+   "ignoreCase": false
+  },
+  {
+   "from": "rgba(13,17,25",
+   "to": "rgba(17,12,8",
+   "ignoreCase": false
+  },
+  {
+   "from": "rgba(17,23,34",
+   "to": "rgba(23,17,11",
+   "ignoreCase": false
+  },
+  {
+   "from": "#eef2f9",
+   "to": "#f7f1e6",
+   "ignoreCase": true
+  },
+  {
+   "from": "#9ba7bd",
+   "to": "#bcae9a",
+   "ignoreCase": true
+  },
+  {
+   "from": "#8591a8",
+   "to": "#988a78",
+   "ignoreCase": true
+  },
+  {
+   "from": "#8e9ab2",
+   "to": "#a09280",
+   "ignoreCase": true
+  },
+  {
+   "from": "#aab4c9",
+   "to": "#c4b7a4",
+   "ignoreCase": true
+  },
+  {
+   "from": "#c5cdde",
+   "to": "#d6cab7",
+   "ignoreCase": true
+  },
+  {
+   "from": "#cfd8e8",
+   "to": "#e0d5c3",
+   "ignoreCase": true
+  },
+  {
+   "from": "#cfd6e2",
+   "to": "#ddd2c0",
+   "ignoreCase": true
+  },
+  {
+   "from": "#dbe3f2",
+   "to": "#e8dfcf",
+   "ignoreCase": true
+  },
+  {
+   "from": "#7f8ba3",
+   "to": "#8f8170",
+   "ignoreCase": true
+  },
+  {
+   "from": "#9aa6b8",
+   "to": "#b0a290",
+   "ignoreCase": true
+  },
+  {
+   "from": "#8d98aa",
+   "to": "#a09280",
+   "ignoreCase": true
+  }
+ ],
+ "names": [
+  {
+   "pattern": "<b>NOREX</b> UNITED",
+   "flags": "g",
+   "to": "<b>PHOENIX</b> FIRE"
+  },
+  {
+   "pattern": "NOREX <b>UNITED</b>",
+   "flags": "g",
+   "to": "PHOENIX <b>FIRE</b>"
+  },
+  {
+   "pattern": "NOREX UNITED FC",
+   "flags": "g",
+   "to": "PHOENIX FIRE"
+  },
+  {
+   "pattern": "NOREX UNITED",
+   "flags": "g",
+   "to": "PHOENIX FIRE"
+  },
+  {
+   "pattern": "Norex United FC",
+   "flags": "g",
+   "to": "Phoenix Fire"
+  },
+  {
+   "pattern": "Norex United",
+   "flags": "g",
+   "to": "Phoenix Fire"
+  },
+  {
+   "pattern": "\\bNorex DJ\\b",
+   "flags": "g",
+   "to": "Phoenix DJ"
+  },
+  {
+   "pattern": "\\bNOREX\\b",
+   "flags": "g",
+   "to": "PHOENIX"
+  },
+  {
+   "pattern": "\\bNorex\\b(?![-\\w])",
+   "flags": "g",
+   "to": "Phoenix"
+  },
+  {
+   "pattern": "https://discord\\.(?:gg|com/invite)/[A-Za-z0-9_-]+",
+   "flags": "g",
+   "to": "#join-discord",
+   "assetsOnly": true
+  },
+  {
+   "pattern": "https://discord\\.com/channels/\\d+(?:/\\d+)*",
+   "flags": "g",
+   "to": "#join-discord",
+   "assetsOnly": true
+  }
+ ],
+ "skipFiles": "vendor-",
+ "baseColors": {
+  "red": "#c8352c",
+  "ink": "#080b11"
+ }
+}

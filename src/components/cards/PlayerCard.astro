@@ -1,0 +1,11 @@
+---
+import PlayerArt from './PlayerArt.astro';
+import { slug } from '../../lib/format/html';
+import { lineLabel, cardTier, cardStats } from '../../lib/format/player';
+import type { Player } from '../../lib/data';
+interface Props { p: Player; s?: number; dark?: boolean; link?: boolean }
+const { p, s = 1, dark = false, link = true } = Astro.props;
+const Tag = link ? 'a' : 'div';
+const cls = `pc pc-card t-${cardTier(p.ovr)}${dark ? ' dark' : ''}${p.hot ? ' hot' : p.cold ? ' cold' : ''} tilt`;
+---
+<Tag class={cls} style={`--s:${s}`} data-k={p.k} data-pos={p.line} href={link ? `player-${slug(p.k)}.html` : undefined} aria-label={link ? `${p.n}, rated ${p.ovr ?? 'unrated'}` : undefined}><span class="shell"></span><PlayerArt name={p.n} /><span class="ovr">{p.ovr ?? '—'}</span><span class="pos">{lineLabel(p)}</span><span class="crestm"><img src="crest.png" alt=""></span><span class="name">{p.n}</span>{p.arch && <span class="arch">{p.arch}</span>}<span class="stats">{cardStats(p).map(([v, l]) => <div><b class="num">{v}</b><span>{l}</span></div>)}</span>{p.hot ? <span class="formb hot" title={`On fire: last 3 ratings average ${p.formAvg}`}>🔥</span> : p.cold ? <span class="formb cold" title={`Cold spell: last 3 ratings average ${p.formAvg}`}>🧊</span> : null}<span class="glare"></span><span class="gloss"><i></i></span></Tag>

@@ -1,0 +1,2 @@
+// Inline head script: one-time copy of the old norex.* browser storage keys to phoenix.* (a contract with the shared scripts).
+export default "/*A2*/try{[localStorage,sessionStorage].forEach(function(S){if(S.getItem(\"phoenix.migrated\"))return;var ks=[];for(var i=0;i<S.length;i++)ks.push(S.key(i));ks.forEach(function(k){if(k&&k!==\"norex_session\"&&(k.indexOf(\"norex.\")===0||k.indexOf(\"norex_\")===0)){var n=\"phoenix\"+k.slice(5);if(S.getItem(n)===null)S.setItem(n,S.getItem(k))}});S.setItem(\"phoenix.migrated\",\"1\")})}catch(e){}/*/A2*/";

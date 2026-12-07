@@ -1,0 +1,2 @@
+// Inline script at the start of <head>: first-visit defaults for the member toolbar (owner view, full motion, orb menu).
+export default "window.PHOENIX_SAFE_HUB=true;try{var L=localStorage;if(!L.getItem(\"pf.init\")){L.setItem(\"pf.init\",\"1\");L.setItem(\"phoenix.as\",\"owner\");L.setItem(\"phoenix.entrance\",\"full\");L.setItem(\"phoenix.nav\",\"orb\");L.setItem(\"phoenix.fx\",\"on\");L.setItem(\"phoenix.mx\",\"full\");L.removeItem(\"phoenix.motion\");L.removeItem(\"phoenix.viewas\")}}catch(e){}";

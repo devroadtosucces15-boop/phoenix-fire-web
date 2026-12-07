@@ -1,0 +1,10 @@
+---
+import { MAP, HUBSUB, subEmoji } from '../../lib/site/nav';
+interface Props { group: string; page: string }
+const { group, page } = Astro.props;
+const list: string[][] = group === 'hub' ? HUBSUB : MAP.find((g) => g.k === group)?.subs ?? [];
+const isOn = (h: string) => h === page || (h === 'staff-controlcenter.html' && page.startsWith('staff'));
+---
+{list.length > 0 && (
+<nav class="sub" aria-label="Section pages"><div class="wrap">{list.map(([h, l, flag]) => (<a href={h} class={isOn(h) ? 'on' : ''} aria-current={isOn(h) ? 'page' : undefined} data-for={h === 'staff-controlcenter.html' ? 'owner' : undefined} hidden={h === 'staff-controlcenter.html' || (group === 'hub' && !!flag) ? true : undefined} data-flag={group === 'hub' && flag ? flag : undefined}>{subEmoji(h) && <><span class="em" aria-hidden="true">{subEmoji(h)}</span>{' '}</>}{l}</a>))}</div></nav>
+)}

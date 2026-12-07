@@ -7,8 +7,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "site-files": "tsx tools/site-files.mjs --out .generated/site",
+    "parity": "node tools/check-parity.mjs dist $PF_REF"
   },
-  "dependencies": { "astro": "^5.0.0" },
-  "devDependencies": { "@astrojs/check": "^0.9.4", "typescript": "^5.6.0" }
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.11",
+    "parse5": "^8.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0"
+  }
 }

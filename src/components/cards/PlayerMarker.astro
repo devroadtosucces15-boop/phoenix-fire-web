@@ -1,0 +1,9 @@
+---
+import PlayerArt from './PlayerArt.astro';
+import { lineLabel } from '../../lib/format/player';
+import type { Player } from '../../lib/data';
+interface Props { p?: Player | null; x: number; y: number; slot: string; ai?: boolean; gk?: boolean; s?: number; label?: string }
+const { p = null, x, y, slot, ai = false, gk = false, s = 1, label } = Astro.props;
+const nm = p ? (p.n.length > 13 ? p.n.slice(0, 12) + '…' : p.n) : (label ?? 'AI');
+---
+<button type="button" class={`pc pc-marker${ai ? ' ai' : ''}${gk ? ' gk' : ''}`} style={`left:${x}%;top:${y}%;--s:${s}`} data-k={p ? p.k : ''} data-nopl={p ? undefined : ''}><span class="face">{p ? <PlayerArt name={p.n} kit={false} /> : <span style="display:grid;place-items:center;height:100%;font-size:22px">🧤</span>}</span><span class="slot">{slot}</span><span class="lab">{nm}{p ? <small>{p.arch || lineLabel(p)}</small> : <small>AI keeper</small>}</span></button>

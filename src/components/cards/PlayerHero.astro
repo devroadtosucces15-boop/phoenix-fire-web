@@ -1,0 +1,7 @@
+---
+import PlayerArt from './PlayerArt.astro';
+import type { Player } from '../../lib/data';
+interface Props { p: Player }
+const { p } = Astro.props;
+---
+<div class="pc pc-hero" data-k={p.k}><span class="bignum">{p.ovr ?? ''}</span><PlayerArt name={p.n} /><span class="floor"></span></div>

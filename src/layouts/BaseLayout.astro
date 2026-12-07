@@ -1,17 +1,54 @@
 ---
-interface Props { title: string; description?: string }
-const { title, description = '' } = Astro.props;
+// <html>, <head> and the scripts every page loads. Page content goes in the default slot; page-specific <head> parts go in slot="head".
+import { cfg } from '../lib/data';
+import { HEAD_ASSETS, SMOOTH_CSS, BODY_SCRIPTS, SMOOTH_SCRIPTS, SMOOTH_OFF, GSAP_PAGES, THEME_SCRIPTS } from '../lib/site/assets';
+import { clientConfigScript, effectsScript } from '../lib/site/clientConfig';
+import { pageMeta } from '../lib/seo/pageMeta';
+import firstVisit from '../scripts/inline/firstVisit';
+import migrateStorage from '../scripts/inline/migrateStorage';
+import motionBoot from '../scripts/inline/motionBoot';
+interface Props { title: string; group?: string; page?: string; bodyClass?: string; data?: Record<string, unknown> }
+const { title, group = '', page = '', bodyClass = '', data = {} } = Astro.props;
+const meta = pageMeta(page, `${title} · ${cfg.siteTitle}`);
+const smooth = !SMOOTH_OFF.has(page);
+const theme = String(cfg.theme ?? 'phoenix');
+const css = (n: string) => `${n}.css`, js = (n: string) => `${n}.js`;
 ---
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-  </head>
-  <body>
-    <slot />
-  </body>
+<html lang="en" data-g={group}>
+<head>
+<script is:inline set:html={firstVisit}></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content={cfg.siteTitle}>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080b11">
+{meta.robots && <meta name="robots" content={meta.robots}>}
+<title>{title} · {cfg.siteTitle}</title>
+<link rel="icon" href="crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+{HEAD_ASSETS.map((a) => (a.css ? <link rel="stylesheet" href={css(a.css)}> : <script is:inline src={js(a.js!)} defer={a.defer}></script>))}
+{smooth && SMOOTH_CSS.map((a) => <link rel="stylesheet" href={css(a.css!)}>)}
+<slot name="head" />
+<script is:inline set:html={migrateStorage + motionBoot}></script>
+<link rel="stylesheet" href={`${theme}.css`}>
+{meta.description && <meta name="description" content={meta.description}>}
+{meta.canonical && <link rel="canonical" href={meta.canonical}>}
+{Object.entries(meta.og).map(([k, v]) => <meta property={`og:${k}`} content={v}>)}
+{Object.entries(meta.twitter).map(([k, v]) => <meta name={`twitter:${k}`} content={v}>)}
+</head>
+<body class={bodyClass}>
+<slot />
+<script is:inline set:html={clientConfigScript({ group, page, title, data })}></script>
+<script is:inline set:html={effectsScript()}></script>
+{BODY_SCRIPTS.map((a) => <script is:inline src={js(a.js!)} defer={a.defer}></script>)}
+{smooth && SMOOTH_SCRIPTS(GSAP_PAGES.has(page)).map((a) => <script is:inline src={js(a.js!)} defer={a.defer}></script>)}
+<script is:inline src="deeplink.js" defer></script>
+{THEME_SCRIPTS.map((a) => <script is:inline src={js(a.js!)} defer={a.defer}></script>)}
+</body>
 </html>

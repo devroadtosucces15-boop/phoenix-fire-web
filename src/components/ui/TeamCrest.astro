@@ -1,0 +1,14 @@
+---
+// A club emblem: the opponent's crest from EA (falls back to an initial) or our own.
+import { esc } from '../../lib/format/html';
+import { CREST_CDN } from '../../lib/format/player';
+interface Props { crest?: string; name?: string; size?: number; own?: boolean }
+const { crest = '', name = '', size = 28, own = false } = Astro.props;
+const initial = (name[0] || '?').toUpperCase();
+const onerror = `this.replaceWith(Object.assign(document.createElement('span'),{className:'ecrest eb',textContent:'${esc(initial)}'}))`;
+---
+{own
+  ? <img class="ecrest" src="crest.png" alt="" width={size} height={size}>
+  : crest
+    ? <img class="ecrest" src={`${CREST_CDN}${crest}.png`} alt="" width={size} height={size} loading="lazy" onerror={onerror}>
+    : <span class="ecrest eb" style={`width:${size}px;height:${size}px`}>{initial}</span>}

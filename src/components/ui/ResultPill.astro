@@ -1,0 +1,5 @@
+---
+interface Props { result: 'W' | 'D' | 'L' | string }
+const { result } = Astro.props;
+---
+<span class={`pill ${result.toLowerCase()}`}>{result === 'W' ? 'WIN' : result === 'L' ? 'LOSS' : 'DRAW'}</span>

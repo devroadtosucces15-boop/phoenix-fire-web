@@ -1,0 +1,10 @@
+---
+import { cfg } from '../../lib/data';
+import { MAP, subEmoji } from '../../lib/site/nav';
+import Icon from '../ui/Icon.astro';
+interface Props { group: string; page: string }
+const { group, page } = Astro.props;
+const [brandA, ...brandRest] = String(cfg.siteTitle ?? 'Club').split(' ');
+const brandB = brandRest.join(' ');
+---
+<header class="bar"><div class="wrap"><a class="lg" href="index.html" aria-label={brandB ? cfg.siteTitle : undefined}><img src="crest.png" alt=""><span class="lg1">{brandA}</span>{brandB && <>{' '}<b class="lg2">{brandB}</b></>}</a><nav class="nv" aria-label="Main">{MAP.map((g) => (<div class="g"><a href={g.href} class={g.k === group ? 'on' : ''} aria-current={g.k === group ? (page === g.href ? 'page' : 'true') : undefined} data-g={g.k}>{g.l}</a><div class="drop">{g.subs.map(([h, l, d]) => (<a href={h}>{subEmoji(h) && <><span class="em" aria-hidden="true">{subEmoji(h)}</span>{' '}</>}{l}<small>{d}</small></a>))}</div></div>))}</nav><a class="keybtn sheen" data-hub href="hub.html"><span class="k"><Icon name="key" size={18} /></span> Enter the Hub</a></div></header>
