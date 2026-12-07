@@ -1,0 +1,11 @@
+---
+// Top three on a podium, optionally with a mini table for places 4-8.
+import { slug } from '../../lib/format/html';
+import { showStat } from '../../lib/stats/series';
+import type { Player } from '../../lib/data';
+interface Props { arr: Player[]; field: string; lab?: string; mini?: boolean }
+const { arr, field, lab = 'goals', mini = true } = Astro.props;
+const val = (p: Player) => (p as Record<string, any>)[field];
+const order = [1, 0, 2];
+---
+<div class="wx"><div class="podium">{order.map((i) => { const x = arr[i]; return x ? <a class={`pd p${i + 1}`} href={`player-${slug(x.k)}.html`}><div class="who"><b>{x.n.length > 11 ? x.n.slice(0, 10) + '…' : x.n}</b><em>{showStat(val(x))} {lab}</em></div><div class="blk"><span>{i + 1}</span></div></a> : null; })}</div>{mini && <div class="tbl glass mini">{arr.slice(3, 8).map((x, i) => <a class="tr" href={`player-${slug(x.k)}.html`}><span class="rk">{i + 4}</span><span class="nm"><b>{x.n}</b></span><b class="v">{showStat(val(x))}</b></a>)}</div>}</div>

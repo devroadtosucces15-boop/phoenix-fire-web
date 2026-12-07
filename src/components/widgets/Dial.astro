@@ -1,0 +1,7 @@
+---
+// One circular KPI dial with a counting number (original: dial inside kpi).
+import { arc } from '../../lib/stats/series';
+interface Props { v: number; max: number; label: string; sub: string; col: string; emo: string; dp?: number }
+const { v, max, label, sub, col, emo, dp = 1 } = Astro.props;
+---
+<div class="kc dial"><div class="dring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="31" class="bg"/><circle cx="40" cy="40" r="31" class="fg" style={`${arc(v, max, 31)};stroke:${col}`}/></svg><div class="dv"><b class="cnt" data-n={String(v)} data-d={String(dp)}>0</b></div></div><u class="dl">{emo} {label}</u><small>{sub}</small></div>

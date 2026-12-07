@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LeaderTab from '../components/sections/LeaderTab.astro';
+import HeatTable from '../components/widgets/HeatTable.astro';
+import ExpRows from '../components/widgets/ExpRows.astro';
+import { players } from '../lib/data';
+import { TABS } from '../lib/stats/leaderTabs';
+import { bestXI, mainFormations } from '../lib/stats/bestXI';
+const regulars = players.filter((p) => p.gp >= 8);
+const heatRows = regulars.slice().sort((a, b) => b.rating - a.rating).slice(0, 12);
+const expRows = regulars.slice().sort((a, b) => (b.ovr ?? 0) - (a.ovr ?? 0)).slice(0, 6);
+---
+<SiteLayout group="stats" page="leaders.html" title="Leaders" data={{ formations: mainFormations(), bestXI: bestXI() }}>
+  <Fragment slot="head"><script is:inline src="pitch.js" defer></script></Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">Season tables</div><h2>Leaders</h2></div><div class="chips" id="lt">{TABS.map((t, i) => <button class={`chip${i ? '' : ' on'}`} data-t={t.key} data-dl={t.key} data-dl-to={`.lp[data-p=${t.key}]`}>{t.label}</button>)}</div></header>
+  {TABS.map((t, i) => <LeaderTab tab={t} first={i === 0} />)}
+  </section>
+  <section class="sec"><header><div><span class="ribbon">Every stat at once</span></div><p>Cells are tinted by how strong the number is. Scroll sideways on a phone.</p></header><div class="panel flat reveal"><HeatTable arr={heatRows} /></div></section>
+  <section class="sec"><header><div><span class="ribbon">Open a player</span></div><p>Tap a row to open their season in place.</p></header><div class="panel flat reveal"><ExpRows arr={expRows} /></div></section>
+  <section class="sec"><header><div><span class="ribbon">Best XI</span></div><p>The top-rated players in each line, placed on the real 3-5-2. Tap a player for their card.</p></header><div class="panel flat reveal" style="padding:34px 14px 18px"><div id="bxi"></div><div id="bxiCard" style="display:grid;place-items:center;margin-top:14px"></div></div></section></div>
+</SiteLayout>

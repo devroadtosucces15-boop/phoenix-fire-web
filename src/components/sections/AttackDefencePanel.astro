@@ -1,0 +1,7 @@
+---
+// Per-game attack and defence bars.
+import { clubStats as C, matches } from '../../lib/data';
+const gp = C.gp || 1, div = C.div || 1;
+const ppg = (3 * C.w + C.d) / gp, cs = matches.filter((m) => m.ga === 0).length, wr = Math.round((C.w / gp) * 100);
+---
+<div class="panel reveal" style="--i:2"><h3>Attack and defence</h3><div class="bars"><div class="r"><span>Scored</span><div class="t"><i style={`--w:${Math.min(100, (C.gf / gp) * 28)}%`}></i></div><b class="num">{(C.gf / gp).toFixed(1)}</b></div><div class="r"><span>Conceded</span><div class="t"><i style={`--w:${Math.min(100, (C.ga / gp) * 28)}%`}></i></div><b class="num">{(C.ga / gp).toFixed(1)}</b></div><div class="r"><span>Win rate</span><div class="t"><i style={`--w:${wr}%`}></i></div><b class="num">{wr}%</b></div></div><div class="bars"><div class="r"><span>Points / game</span><div class="t"><i style={`--w:${Math.round(ppg / 3 * 100)}%`}></i></div><b class="num">{ppg.toFixed(2)}</b></div><div class="r"><span>Clean sheets</span><div class="t"><i style={`--w:${Math.round(cs / matches.length * 100)}%`}></i></div><b class="num">{cs}</b></div><div class="r"><span>Goal diff / game</span><div class="t"><i style={`--w:${Math.min(100, Math.round((C.gf - C.ga) / gp / 4 * 100))}%`}></i></div><b class="num">{((C.gf - C.ga) / gp).toFixed(1)}</b></div></div><p class="muted small">Per game, whole season in Division {div}.</p></div>

@@ -1,0 +1,12 @@
+---
+// One tab of the Leaders page: podium, summary list, glass table and the insight slot.
+import Podium from '../widgets/Podium.astro';
+import GlassTable from '../widgets/GlassTable.astro';
+import { leaders } from '../../lib/data';
+import { leaderNote, INSIGHT_KEY } from '../../lib/stats/leaderTabs';
+import type { Tab } from '../../lib/stats/leaderTabs';
+interface Props { tab: Tab; first: boolean }
+const { tab, first } = Astro.props;
+const k = tab.key, note = leaderNote(k), ins = INSIGHT_KEY[k];
+---
+<div class="lp" id={k} data-p={k} hidden={!first}><div class="grid lead2" style="align-items:start"><div class="panel reveal" style="padding-top:30px"><Podium arr={leaders[k]} field={k} lab={tab.unit} mini={false} />{note && <ul class="fres pnote"><li><span class="muted">Leader</span> <b>{note.leader}</b></li>{note.lead2 !== undefined && <li><span class="muted">Lead over 2nd</span> <b>{note.lead2}</b></li>}{note.isAvg ? <li><span class="muted">Top-3 average</span> <b>{note.top3}</b></li> : <Fragment><li><span class="muted">Club total</span> <b>{note.total}</b></li><li><span class="muted">Leader's share</span> <b>{note.share}%</b></li></Fragment>}<li><span class="muted">Qualified players</span> <b>{note.qualified}</b></li></ul>}</div><div><GlassTable arr={leaders[k].slice(0, 8)} field={k} oneDecimal={k === 'rating'} /></div></div>{ins && <div class="insgrid ins1" data-insight-sec hidden><div data-insight={`leaders.${ins}`} hidden></div></div>}</div>

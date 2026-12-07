@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PlayerDirectory from '../components/sections/PlayerDirectory.astro';
+import { players } from '../lib/data';
+---
+<SiteLayout group="stats" page="players.html" title="Players" data={{ full: players }}>
+  <Fragment slot="head"><link rel="stylesheet" href="compare.css"><script is:inline src="compare.js" defer></script></Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:34px"><header><div><div class="eyebrow">{players.length} players</div><h2>Players</h2></div><div class="chips"><input id="q" type="search" placeholder="Search players" aria-label="Search players" style="padding:9px 14px;border-radius:999px;background:var(--p3);border:1px solid var(--line2);color:#fff;font:500 13px Inter"><span id="pl" style="display:contents"><button class="chip on" data-l="">All</button><button class="chip" data-l="GK">GK</button><button class="chip" data-l="DEF">DEF</button><button class="chip" data-l="MID">MID</button><button class="chip" data-l="FWD">FWD</button></span></div></header>
+  <div id="cmpRoot" class="panel reveal" style="margin-bottom:24px" hidden></div>
+  <PlayerDirectory /></section></div>
+</SiteLayout>

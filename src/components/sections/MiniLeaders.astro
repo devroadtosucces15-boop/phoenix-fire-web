@@ -1,0 +1,9 @@
+---
+// A top-five panel linking to the full table on the Leaders page.
+import PlayerRow from '../cards/PlayerRow.astro';
+import type { Player } from '../../lib/data';
+interface Props { title: string; arr: Player[]; field: 'goals' | 'assists' | 'rating'; href: string }
+const { title, arr, field, href } = Astro.props;
+const show = (p: Player) => (field === 'rating' ? p.rating.toFixed(1) : p[field]);
+---
+<div class="panel reveal"><div style="display:flex;justify-content:space-between;align-items:center"><h3>{title}</h3><a class="muted small" href={`leaders.html#${href}`}>All →</a></div><div style="display:grid;gap:8px">{arr.slice(0, 5).map((p, i) => <PlayerRow p={p} i={i} val={show(p)} label={String(p[field])} />)}</div></div>
