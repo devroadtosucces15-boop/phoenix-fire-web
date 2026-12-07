@@ -1,0 +1,27 @@
+# Manual only: copies data/ and the site config from the original repo (read only, public checkout, no token) and commits them to main.
+# No schedule on purpose: this repo must not run the 15-minute update (it would post results to Discord twice). Run it, then "Deploy preview".
+name: Sync data from the original repo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: devroadtosucces15-boop/Phoenix-Fire
+          path: .original
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/sync-data.mjs .original
+      - run: rm -rf .original
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site.config.json
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Sync data from the original repo" && git push; fi
