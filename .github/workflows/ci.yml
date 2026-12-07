@@ -18,7 +18,7 @@ jobs:
       - run: npm run build
       - run: npm run check-links
       - run: npm run check-urls
-      - run: npx tsx --test tests/build-output.test.mjs
+      - run: PF_DIST=dist npx tsx --test tests/build-output.test.mjs
       - name: Browser checks (accessibility, overflow) on a sample of pages
         run: |
           npx playwright-core install --with-deps chromium

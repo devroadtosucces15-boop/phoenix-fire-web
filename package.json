@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "site-files": "tsx tools/site-files.mjs --out .generated/site",
-    "test": "tsx --test tests/",
+    "test": "tsx --test tests/*.test.mjs",
     "check-urls": "tsx tools/check-urls.mjs dist",
     "check-links": "node tools/check-links.mjs dist",
     "parity": "node tools/check-parity.mjs dist $PF_REF"
