@@ -1,0 +1,16 @@
+---
+import PlayerHeroCard from '../cards/PlayerHero.astro';
+import StatTile from '../ui/StatTile.astro';
+import type { Player } from '../../lib/data';
+interface Props { p: Player }
+const { p } = Astro.props;
+const L: Record<string, string> = { GK: 'Goalkeepers', DEF: 'Defenders', MID: 'Midfielders', FWD: 'Forwards' };
+---
+<section class="hero prof" style="padding-top:20px;min-height:0;grid-template-columns:.9fr 1.1fr">
+   <div class="stage" style="min-height:0"><div class="tilt" data-tilt="7" style="view-transition-name:pcard;display:inline-block"><PlayerHeroCard p={p} /></div></div>
+   <div><div class="eyebrow reveal">{L[p.line] ?? ''}{p.arch ? ' · ' + p.arch : ''}</div><h1 class="reveal" style="--i:1;font-size:clamp(40px,6vw,72px)">{p.n}</h1>
+    <div class="chips reveal" style="--i:2"><span class="chip gold">OVR {p.ovr ?? '—'}</span>{p.h ? <span class="chip">{String(p.h)} cm</span> : null}<span class="chip">{p.gp} games this season</span>{p.hot ? <span class="chip fire" title="Average of the last 3 match ratings">🔥 On fire · {p.formAvg}</span> : p.cold ? <span class="chip frost" title="Average of the last 3 match ratings">🧊 Cold spell · {p.formAvg}</span> : p.formAvg ? <span class="chip" title="Average of the last 3 match ratings">➖ Form {p.formAvg}</span> : null}<button class="chip cmpbtn" data-k={p.k} style="width:auto;height:auto;border-radius:999px;padding:7px 14px;font:600 13px Inter">＋ Compare</button></div>
+    <div class="sb reveal" style="--i:3;margin-top:18px"><StatTile value={p.goals} label="Goals" cls="gold" /><StatTile value={p.assists} label="Assists" /><StatTile value={p.rating ? p.rating.toFixed(1) : '—'} label="Avg rating" cls="gold" /><StatTile value={p.mom} label="MOTM" /></div>
+    <p class="muted small" style="margin-top:12px">{p.arch ? <>Archetype <b>{p.arch}</b> is read from EA's match data (inferred). </> : null}Position on the card is EA's favourite position.</p></div>
+  </section>
+  <div class="grid g2 insgrid" data-insight-sec hidden style="margin-top:26px"><div data-insight={`player.${p.id}`} hidden></div><div data-insight={`note.${p.id}`} hidden></div></div>

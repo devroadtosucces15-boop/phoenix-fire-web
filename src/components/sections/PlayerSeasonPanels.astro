@@ -1,0 +1,22 @@
+---
+import StatTile from '../ui/StatTile.astro';
+import Radar from '../widgets/Radar.astro';
+import RankTiers from '../widgets/RankTiers.astro';
+import Sparkline from '../widgets/Sparkline.astro';
+import FlipCards from '../widgets/FlipCards.astro';
+import { leaders } from '../../lib/data';
+import type { Player } from '../../lib/data';
+import { statScore, tierOf } from '../../lib/format/rankTier';
+interface Props { p: Player; form: number[] }
+const { p, form } = Astro.props;
+const bars: [string, unknown][] = [['Win rate', p.win], ['Pass accuracy', p.pass], ['Tackle success', p.tackleRate]];
+const ss = statScore(p);
+const radarList = [p, ...(leaders.rating[0] && leaders.rating[0].k !== p.k ? [leaders.rating[0]] : [])];
+---
+<div class="grid g3" style="margin-top:30px">
+   <div class="panel reveal"><h3>Season</h3><div class="bars">{bars.map(([l, v]) => <div class="r"><span>{l}</span><div class="t"><i style={`--w:${v}%`}></i></div><b class="num">{String(v)}%</b></div>)}</div><p class="muted small">Clean sheets {p.cs} · tackles {p.tackles} · red cards {String(p.red)}</p></div>
+   <div class="panel reveal" style="--i:1"><h3>Career</h3><div class="sb" style="grid-template-columns:1fr 1fr"><StatTile value={String(p.cgp)} label="Games" /><StatTile value={String(p.cgoals)} label="Goals" cls="gold" /><StatTile value={String(p.cassists)} label="Assists" /><StatTile value={String(p.cmom)} label="MOTM" /></div></div>
+   <div class="panel reveal" style="--i:2"><h3>Form · last {form.length} ratings</h3><Sparkline vals={form} /><div class="muted small">{form.map((v) => v.toFixed(1)).join(' · ') || 'No archived games'}</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px"><div class="panel reveal"><h3>Shape of their game</h3><Radar list={radarList} /><p class="muted small" style="text-align:center">Compared with the club's best-rated player. Each axis is scaled to the best in the squad.</p></div>
+   <div class="panel reveal" style="--i:1"><h3>Rank tier</h3>{ss ? <><p class="muted small">Earned from your stats, not the card: <b>{ss.score}/100</b> · Bronze under 40, Silver 40–59, Gold 60–79, Elite 80+.</p><div class="tierwhy">{ss.parts.map(([n, v]) => <span>{n} <b>{v}</b></span>)}</div></> : <p class="muted small">Play 10 league games to earn a rank tier. It comes from your rating, goals and assists, wins, passing and tackling – never the card overall.</p>}<RankTiers level={tierOf(p)} /><h3 style="margin-top:18px">Flip the card</h3><FlipCards list={[p]} /></div></div>

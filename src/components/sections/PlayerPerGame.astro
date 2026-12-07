@@ -1,0 +1,18 @@
+---
+import ResultPill from '../ui/ResultPill.astro';
+import { fmtDate } from '../../lib/data';
+import type { Player } from '../../lib/data';
+import { seasonTiles, recordTiles } from '../../lib/player/tiles';
+import type { Appearance } from '../../lib/player/appearances';
+interface Props { p: Player; apps: Appearance[] }
+const { p, apps } = Astro.props;
+const n = apps.length, hasApps = n > 0;
+const tiles1 = seasonTiles(p), tiles2 = hasApps ? recordTiles(apps) : [];
+const best = apps.reduce((a, b) => (b.rating > a.rating ? b : a), apps[0]);
+const bestExtra = hasApps ? `${best.goals ? `⚽ ${best.goals} ` : ''}${best.assists ? `🅰️ ${best.assists} ` : ''}${best.mom ? '🏅 MOTM' : ''}` : '';
+---
+{hasApps && (<div class="grid g3" style="margin-top:22px">
+   <div class="panel reveal"><h3>📈 Per game · season</h3><div class="pgrid">{tiles1.map(([v, l, e]) => (<div class="pg"><span class="e">{e}</span><b class="num">{v}</b><small>{l}</small></div>))}</div><p class="muted tiny">From EA's season totals ({p.gp} games).</p></div>
+   <div class="panel reveal" style="--i:1"><h3>🧾 In our match records</h3><div class="pgrid">{tiles2.map(([v, l, e]) => (<div class="pg"><span class="e">{e}</span><b class="num">{v}</b><small>{l}</small></div>))}</div><p class="muted tiny">Across the {n} archived league game{n === 1 ? '' : 's'} we hold in full.</p></div>
+   <a class="panel reveal bestg" style="--i:2" href={`match-${best.m.id}.html`}><h3>🌟 Best game on record</h3><div class="bg-r num">{best.rating.toFixed(1)}</div><div class="bg-m">{best.m.gf}&ndash;{best.m.ga} vs {best.m.opp} <ResultPill result={best.m.res} /></div><div class="muted small">{fmtDate(best.m.t, { weekday: 'short', day: 'numeric', month: 'short' })} · {bestExtra}</div><span class="muted tiny">Open the match →</span></a>
+  </div>)}

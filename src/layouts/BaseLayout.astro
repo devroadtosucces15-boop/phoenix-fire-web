@@ -7,9 +7,9 @@ import { pageMeta } from '../lib/seo/pageMeta';
 import firstVisit from '../scripts/inline/firstVisit';
 import migrateStorage from '../scripts/inline/migrateStorage';
 import motionBoot from '../scripts/inline/motionBoot';
-interface Props { title: string; group?: string; page?: string; bodyClass?: string; data?: Record<string, unknown> }
-const { title, group = '', page = '', bodyClass = '', data = {} } = Astro.props;
-const meta = pageMeta(page, `${title} · ${cfg.siteTitle}`);
+interface Props { title: string; group?: string; page?: string; bodyClass?: string; data?: Record<string, unknown>; file?: string }
+const { title, group = '', page = '', bodyClass = '', data = {}, file = '' } = Astro.props;
+const meta = pageMeta(file || page, `${title} · ${cfg.siteTitle}`);
 const smooth = !SMOOTH_OFF.has(page);
 const theme = String(cfg.theme ?? 'phoenix');
 const css = (n: string) => `${n}.css`, js = (n: string) => `${n}.js`;

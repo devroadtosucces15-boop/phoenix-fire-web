@@ -1,0 +1,9 @@
+---
+import ResultPill from '../ui/ResultPill.astro';
+import { fmtDate } from '../../lib/data';
+import { ratingClass } from '../../lib/player/appearances';
+import type { Appearance } from '../../lib/player/appearances';
+interface Props { apps: Appearance[] }
+const rows = Astro.props.apps.slice(0, 10);
+---
+<section class="sec"><header><div><span class="ribbon">Recent games</span></div></header><div class="panel flat reveal" style="padding:6px 14px"><div class="tscroll"><table class="tb mt" style="min-width:640px"><caption class="sr">Recent games</caption><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Result</th><th scope="col">Rating</th><th scope="col">G</th><th scope="col">A</th><th scope="col">Shots</th><th scope="col">Passes</th><th scope="col">Tackles</th></tr></thead><tbody>{rows.map((a) => <tr><td>{fmtDate(a.m.t)}</td><td><a href={`match-${a.m.id}.html`}>{a.m.opp}</a></td><td>{a.m.gf}-{a.m.ga} <ResultPill result={a.m.res} /></td><td><b class={`rt ${ratingClass(a.rating)}`}>{a.rating ? a.rating.toFixed(1) : '—'}</b>{a.mom ? ' 🏅' : ''}</td><td>{a.goals || ''}</td><td>{a.assists || ''}</td><td>{a.shots || ''}</td><td>{a.pm}/{a.pa}</td><td>{a.tm}/{a.ta}</td></tr>)}{rows.length === 0 && <tr><td colspan="9" class="muted">No archived games yet.</td></tr>}</tbody></table></div></div></section>

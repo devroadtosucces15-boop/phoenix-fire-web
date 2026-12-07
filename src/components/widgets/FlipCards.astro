@@ -1,0 +1,7 @@
+---
+import PlayerCard from '../cards/PlayerCard.astro';
+import type { Player } from '../../lib/data';
+interface Props { list: Player[] }
+const { list } = Astro.props;
+---
+<div class="wx "><div class="flipwrap">{list.map((p) => (<button class="flip" type="button" aria-label={`Flip ${p.n}`}><span class="f"><span class="ft"><PlayerCard p={p} s={0.8} link={false} /></span><span class="bk"><b>{p.n}</b><em>{p.arch}</em><i><u>{p.goals}</u>Goals</i><i><u>{p.assists}</u>Assists</i><i><u>{p.rating.toFixed(1)}</u>Rating</i><i><u>{p.mom}</u>MOTM</i></span></span></button>))}</div></div>
