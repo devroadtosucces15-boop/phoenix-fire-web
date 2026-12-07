@@ -37,7 +37,7 @@ for (const w of widths) {
     await page.waitForTimeout(500);
     if (!(await page.title())) { await page.goto(base + f, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(500); } // one retry: a page that loaded while the server was busy
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).disableRules(['color-contrast']).analyze();
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     const worst = axe.violations.filter((v) => rank[v.impact || 'minor'] >= rank[failOn]);
     if (worst.length || (w <= 360 && overflow > 1)) bad++;
     rows.push({ w, f, overflow, serious: worst.map((v) => `${v.id}×${v.nodes.length}`), all: axe.violations.length, errors });

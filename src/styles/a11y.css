@@ -4,3 +4,5 @@
 /* the player search box shrank to 30 px next to the filter chips on phones: let the row wrap and keep a usable width */
 .ph-fw.flex{min-width:min(100%,11rem)}
 :has(>.ph-fw.flex){flex-wrap:wrap}
+/* colour contrast (WCAG 1.4.3): white on the orange chip was 3.0:1; (the rating on the result card only fails mid-fade-in) */
+.wx .rchip.on{color:#1b1005}
