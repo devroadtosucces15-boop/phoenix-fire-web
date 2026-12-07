@@ -15,10 +15,10 @@
     "parity": "node tools/check-parity.mjs dist $PF_REF"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@types/node": "^26.6.11",
     "parse5": "^8.1.1",
