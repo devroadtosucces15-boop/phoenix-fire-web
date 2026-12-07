@@ -1,0 +1,3 @@
+/* Accessibility fixes on top of the shared stylesheets (WCAG 2.2 target size). Appended to the theme layer at build time. */
+.wx .mosaic{grid-template-columns:repeat(auto-fill,minmax(24px,1fr))}
+@media(max-width:560px){.wx .mosaic{grid-template-columns:repeat(auto-fill,minmax(24px,1fr))}}

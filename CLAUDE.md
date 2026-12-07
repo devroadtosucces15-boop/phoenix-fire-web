@@ -18,5 +18,10 @@ Rebuild of the Phoenix Fire Pro Clubs site as a static Astro project. Read `docs
 - Hardcode brand text or colours. They come from `site.config.json` and `src/styles/themes/`.
 - Keep stylesheets in generated or copied folders. They live in `src/styles/` or beside their component.
 
+## Where things are
+- Pages `src/pages`, layouts `src/layouts`, components `src/components/{layout,sections,cards,widgets,ui}`, build-time code `src/lib`, browser scripts `src/scripts`, styles `src/styles`.
+- Every page must stay equal to the original generator's output unless a change is intended and written down (`tools/check-parity.mjs`). Accessibility fixes go in `src/styles/a11y.css`.
+- Docs: `docs/ARCHITECTURE.md`, `docs/PORTING-GUIDE.md`, `docs/THEMING.md`, `docs/URL-CONTRACT.md`.
+
 ## Working
 Follow the phases in `docs/ARCHITECTURE.md`. Phase 1 is a go/no-go in Stacki: stop and ask the owner. Report only checks that actually ran.

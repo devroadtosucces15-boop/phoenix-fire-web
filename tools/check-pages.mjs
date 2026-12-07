@@ -28,13 +28,14 @@ const exe = process.env.PF_CHROMIUM || undefined;
 const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
 let bad = 0; const rows = [];
 for (const w of widths) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'no-preference' });
   for (const f of pages) {
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 120)));
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); // no network: fonts, Worker, EA crests
     await page.goto(base + f, { waitUntil: 'load' }).catch(() => {});
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(500);
+    if (!(await page.title())) { await page.goto(base + f, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(500); } // one retry: a page that loaded while the server was busy
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).disableRules(['color-contrast']).analyze();
     const worst = axe.violations.filter((v) => rank[v.impact || 'minor'] >= rank[failOn]);

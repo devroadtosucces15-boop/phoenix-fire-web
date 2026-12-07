@@ -55,7 +55,7 @@
   function markerHTML(m, p, pos, size, ai) {
     const nm = p ? (p.n.length > 12 ? p.n.slice(0, 11) + '…' : p.n) : (m.role || 'Open');
     const face = ai ? '<span style="display:grid;place-items:center;height:100%;font-size:calc(var(--s)*22px)">🧤</span>' : `<span class="art">${SIL}<img class="cut" alt="" decoding="async"></span>`;
-    return `<button type="button" class="pc pc-marker${ai ? ' ai' : ''}${m.s === 'GK' ? ' gk' : ''}" style="left:${pos.x}%;top:${pos.y}%;--s:${size};--mc:${ringOf(m.s)}" ${p ? `data-k="${esc(p.k)}"` : ''} data-slot="${esc(m.s)}" aria-label="${esc(m.s)} ${esc(nm)}"><span class="face">${face}</span><span class="slot">${esc(m.s)}</span><span class="lab">${esc(nm)}${p ? `<small>${esc(p.arch || p.line)}</small>` : ''}</span></button>`;
+    return `<button type="button" class="pc pc-marker${ai ? ' ai' : ''}${m.s === 'GK' ? ' gk' : ''}" style="left:${pos.x}%;top:${pos.y}%;--s:${size};--mc:${ringOf(m.s)}" ${p ? `data-k="${esc(p.k)}"` : ''} data-slot="${esc(m.s)}"><span class="face">${face}</span><span class="slot">${esc(m.s)}</span><span class="lab">${esc(nm)}${p ? `<small>${esc(p.arch || p.line)}</small>` : ''}</span></button>`;
   }
   // Orbit camera for the 3D view: yaw turns all the way round, tilt stays between top-down (8°) and low along the pitch (78°), never from underneath.
   // Mouse/pen drag moves both; a finger turns the pitch sideways only (vertical drags keep scrolling the page), tilt has its own buttons.

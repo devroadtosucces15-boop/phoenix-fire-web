@@ -46,7 +46,7 @@ export function emitSiteFiles({ out, withPages = false }) {
   const b = cfg.brand || {};
   const tokens = [['plate-top', b.plate?.top], ['plate-bottom', b.plate?.bottom], ['pal-top', b.palette?.top], ['pal-bottom', b.palette?.bottom], ['pal-veil', b.palette?.veil]];
   if (tokens.some(([, v]) => !v)) throw new Error('site.config.json brand.plate and brand.palette are required (top, bottom, veil)');
-  W(`${THEME}.css`, rd(`src/styles/themes/${THEME}.css`) + `\n/* brand tokens (site.config.json) */\n:root{${tokens.map(([k, v]) => `--${k}:${v}`).join(';')}}\n`);
+  W(`${THEME}.css`, rd(`src/styles/themes/${THEME}.css`) + '\n/* accessibility fixes (src/styles/a11y.css) */\n' + rd('src/styles/a11y.css') + `\n/* brand tokens (site.config.json) */\n:root{${tokens.map(([k, v]) => `--${k}:${v}`).join(';')}}\n`);
   for (const f of fs.readdirSync(path.join(root, 'src/scripts/themes'))) fs.copyFileSync(path.join(root, 'src/scripts/themes', f), path.join(out, f));
   W('phoenix-api.json', applyTheme(rd('src/legacy/phoenix-api.json'), THEME, { colors: false, names: true })); // recorded Worker answers: club names only
   // 3. hooks the generator patched into shared scripts

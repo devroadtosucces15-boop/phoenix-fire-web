@@ -18,6 +18,9 @@ if (!ours || !ref) { console.error('usage: check-parity.mjs <ourDir> <referenceD
 const re = matchGlob ? new RegExp('^' + matchGlob.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$') : null;
 const list = all || re ? fs.readdirSync(ref).filter((f) => f.endsWith('.html') && (all || re.test(f))) : pages;
 
+// Deliberate differences from the original (docs/PARITY-DEVIATIONS.md): an aria-label that did not contain the visible text (WCAG 2.5.3) was removed
+// from these links and buttons, so their name now comes from their content. The label is ignored here; everything else must match.
+const A11Y_LABEL_DROPPED = /(^|\s)(pc-card|pc-marker|opl|scard|wtp)(\s|$)/;
 const ws = (s) => s.replace(/\s+/g, ' ').trim();
 // SVG gradient / clip ids of the trophy cups count up across the whole build, so the numbers depend on page order: compare the shape only
 const normIds = (s) => s.replace(/\b(cg|cc)c\d+\b/g, '$1cN');
@@ -29,7 +32,7 @@ function tokens(html) {
     if (n.nodeName === '#documentType') { out.push('<!doctype>'); return; }
     if (n.nodeName === '#document') { n.childNodes.forEach((c) => walk(c, trail)); return; }
     const tag = n.tagName;
-    const attrs = (n.attrs || []).filter((a) => !(a.name === 'class' && !a.value.trim())).map((a) => `${a.name}=${JSON.stringify(normIds(a.name === 'class' ? ws(a.value) : a.value))}`).sort();
+    const attrs = (n.attrs || []).filter((a) => !(a.name === 'class' && !a.value.trim()) && !(a.name === 'aria-label' && A11Y_LABEL_DROPPED.test((n.attrs.find((x) => x.name === 'class') || {}).value || ''))).map((a) => `${a.name}=${JSON.stringify(normIds(a.name === 'class' ? ws(a.value) : a.value))}`).sort();
     out.push(`<${tag}${attrs.length ? ' ' + attrs.join(' ') : ''}>`);
     if (tag === 'a') { const h = (n.attrs || []).find((a) => a.name === 'href'); if (h) links.push(h.value); }
     const kids = tag === 'template' ? n.content.childNodes : n.childNodes;
