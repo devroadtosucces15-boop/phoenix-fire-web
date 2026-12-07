@@ -1,0 +1,7 @@
+---
+// Team-against-team rows with two share bars (used by the team comparison and the event data panel).
+import type { CmpRow } from '../../lib/matches/view';
+interface Props { rows: CmpRow[] }
+const { rows } = Astro.props;
+---
+<div class="cmp rv-g">{rows.map((r) => (<div class={`crow ${r.win}`}><b class="cv">{r.xv}</b><span class="cl">{r.label}</span><b class="cv">{r.yv}</b><span class="cbar l"><i style={`--v:${r.xf}`}></i></span><span class="cbar r"><i style={`--v:${r.yf}`}></i></span></div>))}</div>

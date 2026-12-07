@@ -1,0 +1,9 @@
+---
+// Season reel timeline: a draggable rail of games, goal bars and a short summary (behaviour in widgets.js, data-w="tl").
+import TeamCrest from '../ui/TeamCrest.astro';
+import { buildTimeline } from '../../lib/matches/widgetData';
+import type { Match } from '../../lib/data';
+interface Props { ms: Match[] }
+const t = buildTimeline(Astro.props.ms);
+---
+<div class="wx"><div class="rail tl" data-w="tl"><div class="line"></div>{t.dots.map((d) => (<button class={`dot ${d.m.res}`} data-i={d.i} data-h={`match-${d.m.id}.html`} data-t={d.title} data-d={d.det}><span class="pt"><TeamCrest crest={d.m.crest} name={d.m.opp} size={28} /></span><span class="lbl">{d.m.opp.length > 11 ? d.m.opp.slice(0, 10) + '…' : d.m.opp}<small>{d.date}</small></span></button>))}</div><a class="tlo" id="tlo" href={t.openHref}>{t.openText}</a><p class="tdet" id="tdet">{t.det}</p><div class="tbars" role="img" aria-label="Goals for and against in each game">{t.bars.map((b) => (<span title={`${b.m.opp} ${b.m.gf}-${b.m.ga}`}><i class="f" style={`height:${b.f}px`}></i><i class="a" style={`height:${b.a}px`}></i></span>))}</div><p class="tcap">Goals for <b class="gf">■</b> and against <b class="ga">■</b> in each of these games, oldest to newest</p><div class="fsum tsum"><span><b>{t.w}–{t.d}–{t.l}</b>W–D–L here</span>{t.big && <span><b>{t.big.gf}–{t.big.ga}</b>biggest win · {t.big.opp}</span>}<span><b>{t.goals}</b>goals scored</span></div></div>

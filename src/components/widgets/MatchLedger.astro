@@ -1,0 +1,10 @@
+---
+// Ledger view of matches, one line per game.
+import TeamCrest from '../ui/TeamCrest.astro';
+import MatchTagChips from '../ui/MatchTagChips.astro';
+import { fmtDate } from '../../lib/data';
+import type { Match } from '../../lib/data';
+interface Props { ms: Match[] }
+const { ms } = Astro.props;
+---
+<div class="wx"><div class="tbl led">{ms.map((m) => (<a class={`tr ${m.res}`} href={`match-${m.id}.html`} data-res={m.res} data-day={Math.floor(m.t / 86400)}><span class="dt">{fmtDate(m.t)}</span><span class="nm"><TeamCrest crest={m.crest} name={m.opp} size={24} /> <b>{m.opp}</b> <MatchTagChips m={m} max={3} /></span><span class="sc2">{m.gf}–{m.ga}</span><span class="rs">{m.res}</span></a>))}</div></div>

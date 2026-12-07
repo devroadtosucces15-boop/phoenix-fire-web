@@ -1,0 +1,6 @@
+---
+import type { Session } from '../../lib/matches/view';
+interface Props { s: Session; i: number }
+const { s, i } = Astro.props;
+---
+<div class={`sess ${s.res} reveal`} style={`--i:${Math.min(i, 8)}`}><div class="sh"><b>{s.date}</b><span>{s.count} game{s.count === 1 ? '' : 's'}</span></div><div class="sr"><span class="w">{s.w}W</span><span class="d">{s.d}D</span><span class="l">{s.l}L</span><strong>{s.gf}–{s.ga}</strong></div><div class="sm">{s.best && <span>⭐ Session MVP <b>{s.best.n}</b> {s.best.r}</span>}<span>📈 Avg rating <b>{s.avg}</b></span></div><div class="sd">{s.games.map((m) => <a class={m.res} href={`match-${m.id}.html`} data-res={m.res} data-day={Math.floor(m.t / 86400)} title={`${m.opp} ${m.gf}-${m.ga}`}>{m.gf}-{m.ga}</a>)}</div></div>

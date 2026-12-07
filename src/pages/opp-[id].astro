@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import TeamCrest from '../components/ui/TeamCrest.astro';
+import StatTile from '../components/ui/StatTile.astro';
+import ResultPill from '../components/ui/ResultPill.astro';
+import H2hRibbon from '../components/widgets/H2hRibbon.astro';
+import { opponents, fmtDate } from '../lib/data';
+import { buildOppReport, plural } from '../lib/matches/view';
+export function getStaticPaths() { return opponents.map((o) => ({ params: { id: String(o.id) }, props: { o } })); }
+const { o } = Astro.props;
+const r = buildOppReport(o);
+const { ms, them, facts, best, worst } = r;
+---
+<SiteLayout file={`opp-${o.id}.html`} group="matches" page="opponents.html" title={`Scouting report · ${o.n}`}>
+  <Fragment slot="head">
+    <style is:inline>.olist{display:grid;gap:8px}.om{display:grid;grid-template-columns:92px 1fr auto auto;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,var(--p2),var(--p1));border:1px solid var(--line);position:relative;overflow:hidden;transition:.25s}.om:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line2)}.om[data-res=W]:before{background:#22b35e}.om[data-res=L]:before{background:var(--red)}.om[data-res=D]:before{background:var(--g3)}.om:hover{transform:translateX(4px);border-color:rgba(239,207,122,.4)}.omt{color:var(--soft);font-size:13px}.oms{font:600 24px Oswald}a.opl{color:inherit}a.opl:hover{color:var(--g2)}</style>
+  </Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:34px"><a class="muted small" href="opponents.html">← All opponents</a>
+  <header style="margin-top:10px"><div style="display:flex;gap:16px;align-items:center;min-width:0"><TeamCrest crest={o.crest} name={o.n} size={84} /><div style="min-width:0"><div class="eyebrow">Scouting report</div><h2 style="margin:0;overflow-wrap:anywhere">{o.n}</h2><div class="muted small">{r.sub}</div></div></div></header>
+  <div class="sb" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(86px,1fr))"><StatTile value={o.p} label="Played" /><StatTile value={o.w} label="Won" cls="gold" /><StatTile value={o.d} label="Drawn" /><StatTile value={o.l} label="Lost" cls="red" /><StatTile value={o.gf} label="Scored" /><StatTile value={o.ga} label="Conceded" cls="red" /></div>
+  <p style="margin:10px 0 0" class="muted small">Form against them (oldest → newest) <H2hRibbon oppId={o.id} />{best ? ` · best result ${best.gf}–${best.ga}${worst && worst.gf < worst.ga ? `, heaviest loss ${worst.gf}–${worst.ga}` : ''}` : ''}</p></section>
+  <section class="sec"><header><div><span class="ribbon">What we know</span></div><p>Counted from the {plural(o.p, 'game')} we have played them, taken from our saved match archive.</p></header><div class="grid g2" data-stagger>{facts.map(([e, t, d]) => <div class="panel" style="height:100%"><div style="display:flex;gap:12px"><span style="font-size:26px" aria-hidden="true">{e}</span><div><b>{t}</b><p class="muted small" style="margin:4px 0 0">{d}</p></div></div></div>)}</div>
+   <div data-insight={`h2h.${o.id}`} hidden></div></section>
+  <section class="sec"><header><div><span class="ribbon">Players we have faced</span></div><p>Only humans EA records; AI teammates are not listed. Sorted by goals plus assists.</p></header>{them.length ? <div class="panel flat" style="overflow-x:auto"><table class="tb"><caption class="sr">Players we have faced</caption><thead><tr><th scope="col">Player</th><th scope="col">Line</th><th scope="col">GP</th><th scope="col">G</th><th scope="col">A</th><th scope="col">Avg rating</th><th scope="col">MOM</th></tr></thead><tbody>{them.map((a) => <tr><td><b>{a.n}</b></td><td>{a.line}</td><td class="num">{a.g}</td><td class="num">{a.goals}</td><td class="num">{a.assists}</td><td class="num">{a.avg != null ? a.avg.toFixed(1) : '–'}</td><td class="num">{a.mom || ''}</td></tr>)}</tbody></table></div> : <p class="muted">EA did not list their players for these games.</p>}</section>
+  <section class="sec"><header><div><span class="ribbon">Every meeting</span></div></header><div class="olist">{ms.map((m) => <a class="om" href={`match-${m.id}.html`} data-res={m.res}><span class="muted small">{fmtDate(m.t)}</span><span class="omt">{m.type === 'playoffMatch' ? 'Playoff' : 'League'}</span><b class="oms">{m.gf}–{m.ga}</b><ResultPill result={m.res} /></a>)}</div></section></div>
+</SiteLayout>
