@@ -1,0 +1,21 @@
+---
+// Retired staff pages (staff.html, staff-desk.html ...): ordinary pages that forward to the Control Center tool that replaced them.
+import HubLayout from '../layouts/HubLayout.astro';
+import HubHead from '../components/sections/hub/HubHead.astro';
+import { TOOLS, LEGACY_PAGES, legacyTarget, redirectHead } from '../lib/staff/staffmanifest';
+import { hubBodyClass } from '../lib/hub/rooms';
+
+export function getStaticPaths() {
+  return Object.keys(LEGACY_PAGES).map((f) => ({ params: { retired: f.replace(/\.html$/, '') } }));
+}
+const { retired } = Astro.params;
+const file = `${retired}.html`;
+const to = legacyTarget(file, '') as string;
+const tool = TOOLS.find((t: { id: string }) => t.id === to.split('#')[1]);
+const label = tool?.label || 'Control Center';
+---
+<HubLayout title={label} page={file} bodyClass={hubBodyClass(file, '')}>
+  <Fragment slot="head"><HubHead /><Fragment set:html={redirectHead(file)} /></Fragment>
+  <div class="wrap"><section class="sec" style="margin-top:30px"><header><div><div class="eyebrow">Staff</div><h2>{label} moved</h2></div></header>
+  <div class="panel sq-empty"><span aria-hidden="true">🎛️</span><div><b>This is now part of the Control Center</b><p class="muted small">Taking you there. <a href={to}>Open {tool?.label || 'the Control Center'}</a></p></div></div></section></div>
+</HubLayout>
