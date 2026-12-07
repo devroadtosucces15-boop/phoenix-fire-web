@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { updates } from '../lib/data';
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<SiteLayout group="tactics" page="updates.html" title="Game updates">
+  <div class="wrap"><section class="sec" style="margin-top:30px"><header><div><div class="eyebrow">EA SPORTS FC 27 · Clubs</div><h2>Game updates</h2></div></header><div style="position:relative;padding-left:26px;border-left:2px solid var(--line2);display:grid;gap:16px">{updates.map((u, i) => <a class="panel reveal" style={`--i:${Math.min(i, 8)}`} href={u.url} target="_blank" rel="noopener"><span style="position:absolute;left:-35px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)"></span><div class="muted tiny">{fmt(u.published)}{u.clubs === true || u.clubs === 'True' ? <Fragment> · <span class="pill s">CLUBS</span></Fragment> : null}</div><h3 style="margin:4px 0">{String(u.title).replace(/^EA SPORTS FC™ 27 \| /, '')}</h3><p class="muted small">{u.summary || ''}</p></a>)}</div></section></div>
+</SiteLayout>

@@ -1,0 +1,5 @@
+---
+interface Props { w: number; d: number; l: number }
+const { w, d, l } = Astro.props;
+---
+<span class="wdl" aria-hidden="true"><i class="w" style={`--f:${w}`}></i><i class="d" style={`--f:${d}`}></i><i class="l" style={`--f:${l}`}></i></span>
